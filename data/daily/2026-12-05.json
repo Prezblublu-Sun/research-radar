@@ -5392,32 +5392,2530 @@
       "schema_version": "v2",
       "scorer_version": "v3",
       "first_seen_at": "2026-12-08T02:13:14Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.09247v1",
+      "doi": "",
+      "arxiv_id": "2612.09247v1",
+      "title": "Efficient Task-Space Control of Bellows-Actuated Soft Robotic Arms via Configuration-Aware Prediction",
+      "abstract": "Soft robotic arms offer safe and compliant manipulation across diverse applications. However, most offer limited axial deformation and payload, restricting their workspace and applications. In this article, we introduce a modular soft robotic arm constructed from 3D-printed pneumatic bellows, whose segments achieve a 3.2 length ratio, a 92.9-degree bending angle, and an axial payload-to-weight ratio of 101. Nevertheless, task-space control of such nonlinear, redundant arms faces a sensing dilemma: shape sensors suffer from occlusion or compromise compliance, whereas tip-only sensing leaves the internal configuration undetermined. We therefore develop a configuration-aware task-space model predictive control (MPC) framework that does not require internal shape sensing. An extended piecewise constant curvature model derived from Euler-Lagrange dynamics incorporates axial extensibility, direction- and pressure-dependent stiffness, and pneumatic dynamics. Propagated by this model and corrected by tip measurements, the configuration estimate conditions the predictions of nonlinear and linear time-varying (LTV) MPCs. In experiments with one to three segments, the LTV-MPCs reduce open-loop tracking error by up to 29%. With more segments, the nonlinear MPC's computation outgrows the 20-ms control period, whereas the single-anchor LTV-MPC remains real-time, up to 47 times faster with up to 53% lower error. Demonstrations highlight its potential for agricultural and laboratory automation.",
+      "authors": [
+        "Yu Mei",
+        "Shangyuan Yuan",
+        "Xiaobo Tan"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.09247v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO",
+        "eess.SY"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "model predictive control"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文研究软体机器人臂的模型预测控制，与用户的FEA代理模型、髋关节植入物或生物打印方向无直接关联，仅提供基于模型的预测控制思路作为背景参考。",
+        "why_not_core": "This paper addresses soft robotic arm MPC with a piecewise constant curvature model; it contains no FEA/surrogate modeling, no implant biomechanics, no RL/world-model learning, and no engineering simulation data pipeline.",
+        "validation_kind": "mechanical_testing",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "soft robotics",
+          "model predictive control",
+          "physics-based model",
+          "no engineering simulation tie-in"
+        ],
+        "summary_zh": {
+          "motivation": "软体臂轴向变形与负载能力有限，且内部构型难以感知。",
+          "method": "用3D打印气动波纹管搭建模块化软臂，并设计构型感知的LTV/非线性MPC。",
+          "result": "LTV-MPC将开环跟踪误差降低最多29%，且实时性优于非线性MPC。",
+          "validation": "在一至三段软臂上开展实物跟踪实验验证。"
+        },
+        "summary_en": {
+          "motivation": "Soft robotic arms typically exhibit limited axial extension and payload capacity, which constrains their usable workspace.",
+          "method": "A modular pneumatic bellows arm is built and controlled by a configuration-aware MPC that fuses an extended piecewise constant curvature dynamic model with tip measurements.",
+          "result": "The LTV-MPC reduces open-loop tracking error by up to 29% and remains real-time while being up to 47 times faster than the nonlinear MPC.",
+          "validation": "Physical tracking experiments on one- to three-segment arms demonstrate the control performance."
+        },
+        "key_terms": [
+          {
+            "en": "soft robotic arm",
+            "zh": "软体机械臂"
+          },
+          {
+            "en": "model predictive control",
+            "zh": "模型预测控制"
+          },
+          {
+            "en": "piecewise constant curvature",
+            "zh": "分段常曲率模型"
+          },
+          {
+            "en": "pneumatic bellows actuator",
+            "zh": "气动波纹管驱动器"
+          },
+          {
+            "en": "task-space control",
+            "zh": "任务空间控制"
+          },
+          {
+            "en": "configuration estimation",
+            "zh": "构型估计"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.09158v1",
+      "doi": "",
+      "arxiv_id": "2612.09158v1",
+      "title": "SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models",
+      "abstract": "Robot foundation models, such as vision-language planners and vision-language-action (VLA) policies, are increasingly deployed on robots without further training. Building upon these models, hierarchical systems decompose a long-horizon instruction into subgoals with the planner and execute each subgoal with the policy. However, these systems query the planner at a fixed interval, and this periodic replanning is both wasteful and unreliable. In our analysis, 98.8% of the planner inferences repeat the current subgoal, and 74% of the subgoal switches happen before the subgoal is completed. By contrast, the physical state of the scene changes only when the robot makes progress, and a subgoal is completed exactly when its goal predicate over the object states holds. In light of these observations, we propose SEER, a training-free State-Estimated Event-triggered Replanning framework that lets the physical state decide when the frozen models are queried. SEER is composed of three components built on one Kalman-filter estimate of the object states: (1) an event trigger that queries the planner only when a goal predicate changes or the observed motion deviates from the prediction, (2) an episodic memory that records the predicate changes, and (3) a safety filter that checks every action chunk against constraints added at runtime. To ensure the reliability of SEER, we further confine subgoal transitions to events confirmed by the planner, and calibrate the safety margin with conformal prediction. These constraints bound the false discovery rate of predicate-triggered transitions and the violation rate of the safety filter. Experiments across three benchmarks, three planners and six policies demonstrate that SEER nearly doubles success on long-horizon and memory tasks, never enters a keep-out region added at runtime, and further cuts planner inferences by 5 to 11x on every benchmark.",
+      "authors": [
+        "Jiaqian Zhu",
+        "Yang Zhang"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.09158v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "conformal prediction"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该文面向机器人基础模型的触发式重规划，与FEA代理建模、植入物力学无直接关系，仅其事件触发与共形预测约束思想可作外围参考。",
+        "why_not_core": "It addresses robot task replanning with frozen vision-language models and Kalman-filter state estimation, with no FEA surrogate, no expensive simulation sampling, no implant or biomechanics context.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": true,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "event-triggered replanning",
+          "conformal prediction",
+          "robot foundation models",
+          "Kalman filter",
+          "constraint safety filter"
+        ],
+        "summary_zh": {
+          "motivation": "固定周期重规划浪费算力且不可靠，需按物理状态触发查询。",
+          "method": "用卡尔曼滤波估计物体状态，结合事件触发、情景记忆与运行时约束安全过滤。",
+          "result": "长程任务成功率近翻倍，规划器调用减少5至11倍，且不进入运行时禁区。",
+          "validation": "在三个基准、三种规划器和六种策略上做仿真实验。"
+        },
+        "summary_en": {
+          "motivation": "Periodic replanning of frozen robot foundation models is computationally wasteful and often unreliable because most queries repeat the current subgoal.",
+          "method": "The authors propose a training-free framework that triggers planner queries from Kalman-filter state estimates via goal-predicate events, episodic memory, and a runtime-constraint safety filter calibrated with conformal prediction.",
+          "result": "The approach nearly doubles success on long-horizon and memory tasks, eliminates keep-out-region violations, and reduces planner inferences by 5 to 11 times.",
+          "validation": "Empirical evaluation spans three benchmarks, three planners, and six policies in simulated robotic task settings."
+        },
+        "key_terms": [
+          {
+            "en": "event-triggered replanning",
+            "zh": "事件触发重规划"
+          },
+          {
+            "en": "conformal prediction",
+            "zh": "共形预测"
+          },
+          {
+            "en": "Kalman filter",
+            "zh": "卡尔曼滤波"
+          },
+          {
+            "en": "safety filter",
+            "zh": "安全过滤器"
+          },
+          {
+            "en": "vision-language-action policy",
+            "zh": "视觉-语言-动作策略"
+          },
+          {
+            "en": "false discovery rate",
+            "zh": "错误发现率"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.09139v1",
+      "doi": "",
+      "arxiv_id": "2612.09139v1",
+      "title": "Vision-based reinforcement learning framework for real-time control of extrusion-based bioprinting",
+      "abstract": "Real-time control of extrusion-based bioprinting is important for achieving consistent print fidelity, reproducible strand geometry, and reliable construct fabrication. However, maintaining stable extrusion remains challenging because bioink flow can vary with material properties, nozzle geometry, mechanical imperfections, and environmental conditions.} In this work, we propose a segmentation-based reinforcement learning framework that integrates real-time visual perception with autonomous decision-making for closed-loop process control. A lightweight Convolutional Neural Network (CNN) is used to perform semantic segmentation on live video streams, enabling the extraction of deposition width as a compact state representation for reinforcement learning. Control policies are trained in simulation and deployed for real-time inference on embedded hardware. The proposed framework is implemented and validated on an extrusion-based three-dimensional bioprinting system. Hardware validation involved six independent physical prints per experimental condition. We benchmark multiple RL algorithms, including Q-learning, Proximal Policy Optimization (PPO), Twin Delayed Deep Deterministic Policy Gradient (TD3), and Soft Actor-Critic (SAC), and show that SAC achieves the best trade-off between accuracy, stability, and convergence speed. Moreover, in the combined hardware experiments, SAC reduced mean absolute extrusion error by 45.9\\% relative to the no-correction baseline, while the largest single-condition reduction was 49.4\\% for TD3 under under-extrusion. These results demonstrate the feasibility of embedded vision-based RL closed-loop control for the tested bioprinting system. The proposed RL-based control framework also performs competitively, when compared against traditional proportional and proportional-integral-derivative (PID) controllers in simulation.",
+      "authors": [
+        "Usman Haider",
+        "Lukasz Szemet",
+        "Daniel Kelly",
+        "Vasileios Sergis",
+        "Andrew C. Daly",
+        "Karl Mason"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.09139v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG",
+        "cs.CV",
+        "cs.RO"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model",
+        "ai_bioprinting"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "reinforcement learning + simulation"
+        ],
+        "ai_bioprinting": [
+          "bioink"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Save for project",
+        "relevance_to_user": "该论文将强化学习用于挤出式生物打印的实时闭环控制，与AI生物打印方向直接相关，但其RL方法可迁移至基于FEA的植入体设计优化。",
+        "why_not_core": "It applies RL to bioprinting extrusion control with no FEA/surrogate modeling, no implant mechanics, and no physics-simulation-based design optimization.",
+        "validation_kind": "mechanical_testing",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "reinforcement learning",
+          "bioprinting process control",
+          "closed-loop control",
+          "CNN segmentation",
+          "engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "挤出式生物打印中生物墨水流变波动导致打印一致性差，需实时闭环控制。",
+          "method": "用轻量CNN对实时视频做语义分割提取沉积宽度作为状态，在仿真中训练多种RL策略并部署到嵌入式硬件。",
+          "result": "SAC在精度、稳定性与收敛速度间取得最佳平衡，硬件实验中挤出误差较无校正基线降低45.9%。",
+          "validation": "在挤出式生物打印系统上进行六次独立物理打印验证，并与PID控制器仿真对比。"
+        },
+        "summary_en": {
+          "motivation": "Stable extrusion in bioprinting is difficult because bioink flow varies with material, nozzle, and environmental factors, motivating closed-loop control.",
+          "method": "A lightweight CNN performs semantic segmentation on live video to extract deposition width as a compact RL state, with policies trained in simulation and deployed on embedded hardware.",
+          "result": "SAC achieved the best accuracy-stability-convergence trade-off, reducing mean absolute extrusion error by 45.9% versus the no-correction baseline in hardware trials.",
+          "validation": "The framework was validated on a physical extrusion bioprinting system with six independent prints per condition and benchmarked against PID controllers in simulation."
+        },
+        "key_terms": [
+          {
+            "en": "reinforcement learning",
+            "zh": "强化学习"
+          },
+          {
+            "en": "extrusion-based bioprinting",
+            "zh": "挤出式生物打印"
+          },
+          {
+            "en": "closed-loop control",
+            "zh": "闭环控制"
+          },
+          {
+            "en": "semantic segmentation",
+            "zh": "语义分割"
+          },
+          {
+            "en": "Soft Actor-Critic",
+            "zh": "软演员-评论家算法"
+          },
+          {
+            "en": "deposition width",
+            "zh": "沉积宽度"
+          },
+          {
+            "en": "embedded inference",
+            "zh": "嵌入式推理"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.09138v1",
+      "doi": "",
+      "arxiv_id": "2612.09138v1",
+      "title": "THING: Driving Frozen Vision-Based Robot Policies by Active Touch",
+      "abstract": "A camera-conditioned robot policy can fail in vision-denied scenes, where its camera cannot observe the object it must manipulate, even if that object remains within reach and touch can sense it. We hypothesize that the visual-token space of a frozen policy can serve as an interface for a sense absent from its training. To test this, we propose THING, a method that translates active touch into that visual-token space. A tactile world model fuses contact observations into a per-object belief over latent shape and planar pose, selects contacts by expected information gain, and stops once it resolves the task-relevant objects or spends the contact budget. A touch-to-token renderer then composites encoder tokens of the nearest training shape onto the tokens of the vision-denied scene and refines them, and the policy acts on these rendered tokens in place of its encoder's output. THING trains on meshes, contact data, rendered scenes, and category names of training objects, without task demonstrations or policy updates. In preliminary simulation experiments with 21 frozen policies spanning vision-language-action models, world-action models, imitation policies, reinforcement learning policies, and latent world models with planners, hiding the objects from the camera reduces every policy to below 3% task-averaged success, and THING recovers 47% to 70% of each policy's full-vision success rate. On four retrieval scenes in which every method receives approximate object locations, THING retrieves the named object in 35 of 40 trials on training objects and 25 of 40 on held-out instances, where the strongest of 13 baselines reaches 21 and 8. Without the locations, THING reaches 34 and 27 of 40. These preliminary results are consistent with this hypothesis.",
+      "authors": [
+        "Shahram Najam Syed",
+        "Arthur Jakobsson",
+        "Chien Erh Lin",
+        "Prayuj Sachdev",
+        "Jeffrey Ichnowski"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.09138v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "world model",
+          "reinforcement learning + world model",
+          "reinforcement learning + simulation",
+          "world model + simulation"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文研究机器人触觉世界模型与策略接口，与FE植入物/生物力学仿真无直接关联，仅世界模型方法可作背景参考。",
+        "why_not_core": "This paper does not address engineering simulation, FEA/FEM surrogate modeling, or biomechanics; it targets robotic manipulation with tactile world models and frozen vision policies.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "world model",
+          "tactile sensing",
+          "robot manipulation",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "视觉受阻场景下相机策略失效，需借助触觉补足感知。",
+          "method": "构建触觉世界模型融合接触观测，按信息增益选点并渲染为视觉token供冻结策略使用。",
+          "result": "在21个冻结策略上恢复47%–70%的全视觉成功率，检索任务优于13个基线。",
+          "validation": "仿真环境中的多策略对比实验。"
+        },
+        "summary_en": {
+          "motivation": "Camera-conditioned robot policies fail when the target object is occluded from view despite remaining reachable and tactilely sensible.",
+          "method": "A tactile world model maintains a per-object belief over shape and pose, selects informative contacts, and renders touch into the frozen policy's visual-token space.",
+          "result": "Across 21 frozen policies, the approach recovers 47% to 70% of full-vision success and outperforms 13 baselines on object retrieval.",
+          "validation": "Preliminary simulation experiments comparing multiple frozen policy families under vision-denied conditions."
+        },
+        "key_terms": [
+          {
+            "en": "world model",
+            "zh": "世界模型"
+          },
+          {
+            "en": "tactile sensing",
+            "zh": "触觉感知"
+          },
+          {
+            "en": "visual-token space",
+            "zh": "视觉token空间"
+          },
+          {
+            "en": "information gain",
+            "zh": "信息增益"
+          },
+          {
+            "en": "frozen policy",
+            "zh": "冻结策略"
+          },
+          {
+            "en": "robot manipulation",
+            "zh": "机器人操作"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.09113v1",
+      "doi": "10.1016/j.hcc.2026.100454",
+      "arxiv_id": "2612.09113v1",
+      "title": "An Uncertainty-Aware Decision Framework for Academic Risk Prediction Using Conformal Prediction",
+      "abstract": "Early identification of students at risk is an important yet inherently uncertain decision-making support task. Standard machine learning (ML) models often produce overconfident predictions, which can lead to misallocated resources or missed opportunities for timely intervention. This paper presents an uncertainty-aware decision framework for academic risk prediction that integrates ML models, probability calibration, and Conformal Prediction (CP) to provide statistically reliable predictions with formal coverage guarantees. The framework is evaluated on the Open University Learning Analytics (OULA) dataset, formulating student performance as a temporal four-class classification problem (Inadequate, Deficient, Satisfactory, and Excellent) beginning at only 8% of the semester duration. To improve the reliability of predictive probabilities, we investigate two post-hoc calibration techniques, Temperature Scaling and Dirichlet Calibration, prior to constructing conformal prediction sets. Experimental results demonstrate progressively improved predictive performance throughout the semester. At the earliest checkpoint of day 20 (8% completion), the proposed framework achieves an F1-score of 0.573 for the Inadequate class, increasing to 0.910 by day 140 (54% completion), while the Deficient class improves from 0.372 to 0.749. At a significance level of $α= 0.1$, the framework maintains class-conditional coverage of at least 88% across all performance categories from the very first checkpoint. As additional evidence becomes available, prediction sets transition from larger uncertainty sets to high-confidence singleton predictions, enabling calibrated, uncertainty-aware decision support and providing a principled foundation for human-in-the-loop academic interventions.",
+      "authors": [
+        "Anca Muresan",
+        "Mihaela Cardei",
+        "Ionut Cardei"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.09113v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "conformal prediction"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该文将共形预测用于学生学业风险分类，属于不确定性量化方法，但与FEA代理建模、植入物力学或仿真采样效率无直接关联。",
+        "why_not_core": "It applies conformal prediction to educational tabular classification, with no FEA surrogate, no expensive simulation sampling, no constraint handling, and no biomechanics or implant design context.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": true,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "conformal prediction",
+          "uncertainty quantification",
+          "calibration",
+          "classification",
+          "education analytics"
+        ],
+        "summary_zh": {
+          "motivation": "学业风险预测模型常过度自信，需可靠的不确定性决策支持。",
+          "method": "结合ML模型、温度缩放与Dirichlet校准，再构建共形预测集做四类分类。",
+          "result": "随学期推进F1从0.573升至0.910，α=0.1下各类覆盖率不低于88%。",
+          "validation": "在OULA数据集上按时间检查点做数值评估。"
+        },
+        "summary_en": {
+          "motivation": "Overconfident ML predictions in student risk screening can misallocate intervention resources, motivating statistically guaranteed uncertainty.",
+          "method": "The framework couples ML classifiers with post-hoc probability calibration and conformal prediction to output class sets with coverage guarantees.",
+          "result": "Predictive F1 improves from 0.573 to 0.910 across the semester while class-conditional coverage stays above 88% at α=0.1.",
+          "validation": "Evaluated on the Open University Learning Analytics dataset across temporal checkpoints."
+        },
+        "key_terms": [
+          {
+            "en": "conformal prediction",
+            "zh": "共形预测"
+          },
+          {
+            "en": "uncertainty quantification",
+            "zh": "不确定性量化"
+          },
+          {
+            "en": "probability calibration",
+            "zh": "概率校准"
+          },
+          {
+            "en": "coverage guarantee",
+            "zh": "覆盖率保证"
+          },
+          {
+            "en": "prediction set",
+            "zh": "预测集"
+          },
+          {
+            "en": "temperature scaling",
+            "zh": "温度缩放"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08999v1",
+      "doi": "10.34740/kaggle/w/125079",
+      "arxiv_id": "2612.08999v1",
+      "title": "The Idea Gap: Why Open LLM Agents Fail New Environments",
+      "abstract": "When a language-model agent fails an unseen task, the score does not say what was missing: context, tools, time, a world model, a larger model, or the idea. We measure it on the agent's own failures: on ARC-AGI-3, where an agent must learn an unseen game from its actions, we replay 35 failed level attempts of the strongest open agent, restore its conversation and code, and continue under one change at a time against repeated runs of the unchanged agent. Clears with the level's key idea supplied minus clears without it is the agent's idea gap, corrected with a same-length placebo. Rules written from the game source and checked on the engine show the mechanics right and the idea missing in 22 of 35 failures. Context handling, repairs, prompting, reasoning effort, a cross-game library and offered world-model tools stay inside the unchanged range; a larger model of the same family falls below it. Two levers move clears in every setting, and they add: time, and the idea. Told it, the agent clears 116 of 157 public levels against 90 and its full-game score rises from 48.96 to 66.06; a same-length block of true but irrelevant rules recovers part of the gain. Ideas the agent writes for itself lower clears (76 against 90). A copy of the real engine as a simulator clears 9 of 22 idea-missing levels alone and 16 with the idea. We release the rules, cases, test set and protocol as a measure for any agent.",
+      "authors": [
+        "Satyam Dwivedi",
+        "Nishi Kumari",
+        "Diwakar Mishra",
+        "Avinash Pandey",
+        "Anurag Purushottam",
+        "Pawan Rajput",
+        "Piyush Tripathi",
+        "Rakhi Verma"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08999v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "world model"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文研究LLM智能体在未见环境中的失败归因，与工程仿真、代理模型或植入物力学无直接关联，仅提供智能体评测思路。",
+        "why_not_core": "It studies LLM agent failure attribution on ARC-AGI-3 games with no FEA, surrogate modeling, physics simulation, or biomechanical/implant context.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "LLM agents",
+          "world models",
+          "agent evaluation",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "探究语言模型智能体在新环境中失败时究竟缺少什么。",
+          "method": "在ARC-AGI-3上重放35次失败尝试，逐项改变条件并对照重复运行。",
+          "result": "提供关键思路可显著提升通关数，而上下文、工具或更大模型影响有限。",
+          "validation": "基于游戏引擎规则与公开关卡进行受控实验评测。"
+        },
+        "summary_en": {
+          "motivation": "The work aims to attribute agent failures to specific missing ingredients rather than aggregate scores.",
+          "method": "Failed ARC-AGI-3 attempts are replayed with one controlled change at a time against repeated unchanged baselines.",
+          "result": "Supplying the key idea raises clears substantially while context, tools, and larger models stay within baseline variance.",
+          "validation": "Controlled replay experiments on public game levels with engine-verified rules and placebo corrections."
+        },
+        "key_terms": [
+          {
+            "en": "LLM agent",
+            "zh": "大语言模型智能体"
+          },
+          {
+            "en": "world model",
+            "zh": "世界模型"
+          },
+          {
+            "en": "failure attribution",
+            "zh": "失败归因"
+          },
+          {
+            "en": "ARC-AGI-3",
+            "zh": "ARC-AGI-3基准"
+          },
+          {
+            "en": "agent evaluation",
+            "zh": "智能体评测"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08939v1",
+      "doi": "",
+      "arxiv_id": "2612.08939v1",
+      "title": "Learning What Rewards Cannot Teach: A Ball-Conditioned Motion Prior for Humanoid Racket Sports",
+      "abstract": "Humanoid robots commonly learn motor skills from human motion data and adapt them to specific tasks through reinforcement learning (RL). In racket sports, robots must decide which stroke to use, when to swing, and where to position themselves based on the incoming ball. However, a motion prior that takes only the body state as input cannot use ball information to guide motion selection. Rewards for successful returns do not fully determine stroke execution, so a policy can succeed with a limited repertoire of motions that depart from human demonstrations. We therefore propose $\\textbf{Ball-Conditioned Motion Prior (BaMP)}$, which learns ball-dependent stroke patterns from match videos. We reconstruct 3D ball trajectories and align them with retargeted human motion. Conditioned on both body and ball states, the prior learns to select strokes and adjust swing timing in response to the incoming ball. When this prior guides downstream RL, a central question is which learned motion patterns persist and which are reshaped by task rewards. We develop a theoretical account of this interaction that explains how the prior guides motion choices left underdetermined by rewards and when task optimization drives changes in these patterns. Finally, we build a simulation benchmark covering tennis, table tennis, badminton, and pickleball, with evaluation stratified by difficulty. BaMP achieves the highest task score among the evaluated methods in all four sports and switches between forehand and backhand strokes in response to the incoming ball, without hand-crafted rules or rewards that prescribe stroke selection.",
+      "authors": [
+        "Kaiyan Zhang",
+        "Yumin Guo",
+        "Jinrui Han",
+        "Kai Han"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08939v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "reinforcement learning + simulation"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文研究人形机器人球拍运动的强化学习与运动先验，与工程仿真、FEA代理模型或植入物生物力学无直接关联，仅作为RL方法论背景。",
+        "why_not_core": "This paper targets humanoid racket-sport motor control with motion priors and RL; it contains no FEA/surrogate modeling, no physics-based engineering simulation data, and no biomechanics or implant design context.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "reinforcement learning",
+          "motion prior",
+          "humanoid robotics",
+          "simulation benchmark",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "现有运动先验仅依赖身体状态，无法利用来球信息指导击球选择。",
+          "method": "从比赛视频重建三维球轨迹并对齐人体动作，学习以身体和球状态为条件的运动先验来引导下游强化学习。",
+          "result": "在网球、乒乓球、羽毛球和匹克球仿真基准上任务得分最高，并能自主切换正反手。",
+          "validation": "构建四类球类运动仿真基准并按难度分层评估。"
+        },
+        "summary_en": {
+          "motivation": "Body-only motion priors cannot exploit incoming-ball information to guide stroke selection in humanoid racket sports.",
+          "method": "The authors reconstruct 3D ball trajectories from match videos, align them with retargeted human motion, and learn a ball-conditioned motion prior that guides downstream reinforcement learning.",
+          "result": "The proposed prior attains the top task score across four racket-sport simulation benchmarks and switches between forehand and backhand strokes without hand-crafted rules.",
+          "validation": "Evaluation is conducted on a purpose-built simulation benchmark spanning tennis, table tennis, badminton, and pickleball with difficulty-stratified scoring."
+        },
+        "key_terms": [
+          {
+            "en": "reinforcement learning",
+            "zh": "强化学习"
+          },
+          {
+            "en": "motion prior",
+            "zh": "运动先验"
+          },
+          {
+            "en": "humanoid robot",
+            "zh": "人形机器人"
+          },
+          {
+            "en": "ball-conditioned policy",
+            "zh": "球条件策略"
+          },
+          {
+            "en": "simulation benchmark",
+            "zh": "仿真基准"
+          },
+          {
+            "en": "motion retargeting",
+            "zh": "动作重定向"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08891v1",
+      "doi": "",
+      "arxiv_id": "2612.08891v1",
+      "title": "A Cost-Neutral Bias--Variance Score for Certified Video Restoration",
+      "abstract": "Flow-matching video restorers synthesize plausible frames, yet localized hallucinations require per-pixel reliability certificates. While multi-sample variance scores hit a structural ceiling---explaining only $14.7\\%$ of squared null-space error on REDS $4\\times$ and $37.3\\%$ on synthetic data---extending finite-sample guarantees to generative video also demands multi-scale calibration under spatio-temporal dependence. We pair a two-split conformal prediction and conditionally-calibrated CRC framework over joint video--latent--probe tuples with $U_{\\mathrm{BV}}$, a cost-neutral ($1\\times$) bias--variance score that reuses the same $K=8$ flow draws and fits a non-negative ridge regressor exclusively on held-out validation data over seven ensemble and null-space-projected mean features, including a $7\\times 7$ gradient envelope, to predict full-space pixel error. Across real-world degradations, $U_{\\mathrm{BV}}$ outperforms score-free constant intervals at $α=0.10$ across every spatial granularity, raises REDS $4\\times$ mean per-tuple AUROC from $0.742$ to $0.804$, and lifts $2\\%$ CRC acceptance from $0\\%$ to $37.15\\%$ on REDS $4\\times$ and from $64.39\\%$ to $71.75\\%$ under blur. $U_{\\mathrm{BV}}$-masked hybrid fusion certifies $91.4\\%$ of pixels at a $5\\%$ budget and improves LPIPS over JVP masking at matched acceptance, while temporal motion remains an open boundary ($0.494$ AUROC vs.\\ $0.995$ on texture).",
+      "authors": [
+        "Yuhao Wang",
+        "Dongpo Yu",
+        "Tianjian Jiang",
+        "Yuanxi Peng"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08891v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "conformal prediction"
+        ]
+      },
+      "llm": {
+        "priority": "Exclude",
+        "relevance_level": "Peripheral",
+        "read_action": "Ignore",
+        "relevance_to_user": "该论文研究视频修复的保形预测与不确定性评分，与FEA代理建模、植入物生物力学设计无直接关联。",
+        "why_not_core": "This paper addresses per-pixel uncertainty certification for generative video restoration, with no FEA surrogate, no expensive simulation sampling, no implant mechanics, and no biomechanical design constraints.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": true,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "conformal prediction",
+          "uncertainty quantification",
+          "video restoration",
+          "bias-variance decomposition"
+        ],
+        "summary_zh": {
+          "motivation": "生成式视频修复存在局部幻觉，需要逐像素可靠性认证。",
+          "method": "结合两分保形预测与条件校准CRC，复用K=8流采样构建代价中性的偏差-方差评分。",
+          "result": "在REDS 4×上AUROC由0.742升至0.804，2% CRC接受率由0%升至37.15%。",
+          "validation": "在真实退化视频数据集上进行数值基准测试。"
+        },
+        "summary_en": {
+          "motivation": "Generative video restorers can hallucinate locally, motivating per-pixel reliability certificates rather than point predictions.",
+          "method": "The authors combine two-split conformal prediction with conditionally calibrated CRC and a cost-neutral bias-variance score fitted on held-out validation features.",
+          "result": "The score improves AUROC and CRC acceptance rates across real-world degradations while temporal motion remains a difficult boundary case.",
+          "validation": "Evaluated on standard video restoration benchmarks such as REDS 4× and synthetic degradation datasets."
+        },
+        "key_terms": [
+          {
+            "en": "conformal prediction",
+            "zh": "保形预测"
+          },
+          {
+            "en": "uncertainty quantification",
+            "zh": "不确定性量化"
+          },
+          {
+            "en": "bias-variance score",
+            "zh": "偏差-方差评分"
+          },
+          {
+            "en": "video restoration",
+            "zh": "视频修复"
+          },
+          {
+            "en": "flow matching",
+            "zh": "流匹配"
+          },
+          {
+            "en": "AUROC",
+            "zh": "AUROC曲线下面积"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08888v1",
+      "doi": "",
+      "arxiv_id": "2612.08888v1",
+      "title": "Constrained Trajectory Optimization for Inference-Time Logic Recovery in Small Language Models",
+      "abstract": "The deployment of autonomous agents in high-stakes, in-the-wild environments is frequently compromised by the mechanical limitations of standard autoregressive decoding. We characterize Distributional Myopia -- the tendency of models to optimize local token probabilities at the expense of global logical structure -- as a primary driver of agentic collapse into degenerate logical sinks. To address this, we introduce VISTA (Variational Inference-time Steering for Trajectory Alignment), a control-theoretic framework that serves as a deterministic executive function for language-model agents. VISTA re-conceptualizes inference as a closed-loop trajectory optimization problem, utilizing a linearized predictive buffer for look-ahead foresight and a stabilization engine to dampen trajectory jitter. A core component of our architecture is a boundary controller that enforces strict logical anchors and safety constraints through deterministic geometric projections. Empirical evaluations on complex reasoning and instruction-following benchmarks demonstrate that VISTA enables compact 1B- and 3B-class architectures to achieve task-dependent parity with significantly larger frontier models while maintaining high operational throughput. By refining the geometric precision of the inference-time trajectory, VISTA provides a verifiable mechanism for maintaining logical adherence and safety invariance, offering a scalable path for deploying resilient agents in resource-constrained and unpredictable environments.",
+      "authors": [
+        "Akash Das",
+        "Ishan Roy"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08888v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.AI",
+        "cs.CC"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "trajectory optimization"
+        ]
+      },
+      "llm": {
+        "priority": "Exclude",
+        "relevance_level": "Peripheral",
+        "read_action": "Ignore",
+        "relevance_to_user": "该论文研究小语言模型推理时的轨迹优化与逻辑约束，与工程仿真、FEA代理模型或植入体生物力学无任何关联。",
+        "why_not_core": "This paper addresses inference-time decoding control for language models and contains no world model, no physics simulator, no FEA/surrogate data, and no engineering design optimization tie-in.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "language model inference",
+          "trajectory optimization",
+          "constrained decoding",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "自回归解码易陷入局部最优，导致智能体逻辑崩溃。",
+          "method": "将推理重构为闭环轨迹优化，用线性化预测缓冲与边界控制器约束逻辑锚点。",
+          "result": "1B/3B小模型在推理与指令任务上接近大模型水平且保持高吞吐。",
+          "validation": "在复杂推理与指令跟随基准上做数值评测。"
+        },
+        "summary_en": {
+          "motivation": "Standard autoregressive decoding tends to favor local token likelihoods, causing agents to collapse into degenerate logical states.",
+          "method": "The authors recast inference as a closed-loop trajectory optimization with a linearized look-ahead buffer, a jitter-damping stabilizer, and a boundary controller enforcing logical anchors via geometric projection.",
+          "result": "Compact 1B- and 3B-scale models attain task-dependent parity with larger frontier models while sustaining high throughput.",
+          "validation": "Empirical benchmarking on complex reasoning and instruction-following datasets."
+        },
+        "key_terms": [
+          {
+            "en": "inference-time steering",
+            "zh": "推理时引导"
+          },
+          {
+            "en": "trajectory optimization",
+            "zh": "轨迹优化"
+          },
+          {
+            "en": "constrained decoding",
+            "zh": "约束解码"
+          },
+          {
+            "en": "world model",
+            "zh": "世界模型"
+          },
+          {
+            "en": "surrogate model",
+            "zh": "代理模型"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08859v1",
+      "doi": "",
+      "arxiv_id": "2612.08859v1",
+      "title": "PAIG-Net: A Physics-Audited Interpretable Graph Neural Network for Spatiotemporal Thermomechanical Field Prediction in LPBF-Related Laser Scanning",
+      "abstract": "Artificial intelligence for smart manufacturing requires accurate and efficient process prediction, yet predictive accuracy alone does not establish which physical information is represented and used within neural surrogates. For laser scanning associated with laser powder bed fusion (LPBF), coordinated spatiotemporal thermomechanical field prediction and interpretation of learned physical representations remain challenging. In this work, a Physics-Audited Interpretable Graph Neural Network (PAIG-Net) is proposed to integrate physics-structured multi-field prediction with physically grounded interpretation of internal computation. By combining multiscale graph processing, time-dependent conditioning, thermal-mechanical coupling and deterministic constitutive closure, PAIG-Net predicts temperature rise, strain and stress fields at arbitrary query times without autoregressive rollout. Evaluation against finite-element simulations of multi-track laser scanning on bare 304 stainless steel substrates demonstrates high predictive accuracy across different process and geometric configurations, including when the model is queried directly at intermediate times not used for training supervision. Beyond predictive performance, a hierarchical physics-audit strategy combines input attribution, physical-state readouts, controlled internal interventions and representation exchanges to examine the organization and functional roles of physical information within the network. The audit distinguishes the accessibility of physical information from its functional use and reveals how the physical structure of predicted quantities is reflected in internal response transmission. These findings show that the roles of learned physical representations depend on their organization within the network and vary across predicted responses and process stages.",
+      "authors": [
+        "Chang Sun",
+        "Hou Yi Chia",
+        "Daijun Hu",
+        "Wentao Yan"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08859v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "am_biomedical"
+      ],
+      "direction": "am_biomedical",
+      "direction_name": "AM Biomedical Materials",
+      "routing_matches": {
+        "am_biomedical": [
+          "LPBF",
+          "laser powder bed fusion"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Save for project",
+        "relevance_to_user": "该文用图神经网络预测LPBF激光扫描的温度-力学场，属于增材制造过程代理建模，可为AM植入体的热-力场快速预测提供方法参考，但未涉及多孔结构、应力遮挡或生物医学验证。",
+        "why_not_core": "It predicts thermomechanical fields during laser scanning on bare 304 stainless steel substrates, with no porous lattice design, no stress-shielding or stiffness-matching analysis, no mechanical/fatigue testing, and no biomedical implant context.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "LPBF",
+          "graph neural network",
+          "thermomechanical surrogate",
+          "physics-audit",
+          "process simulation"
+        ],
+        "summary_zh": {
+          "motivation": "LPBF过程预测需要兼顾精度与物理可解释性，仅靠精度不足以说明网络学到了哪些物理信息。",
+          "method": "构建多尺度图神经网络，结合时间条件、热-力耦合与确定性本构闭合，直接预测任意时刻温度、应变与应力场。",
+          "result": "在多道激光扫描算例上预测精度高，可在未参与训练的中间时刻直接查询，物理审计揭示物理信息的功能性使用。",
+          "validation": "以304不锈钢基板多道扫描的有限元仿真结果作为基准进行对比验证。"
+        },
+        "summary_en": {
+          "motivation": "Accurate surrogate prediction for LPBF laser scanning is insufficient unless it is also established which physical information the network actually represents and uses.",
+          "method": "A multiscale graph neural network with time-dependent conditioning, thermomechanical coupling and deterministic constitutive closure predicts temperature, strain and stress fields at arbitrary query times without autoregressive rollout.",
+          "result": "The model achieves high accuracy across process and geometry configurations, including untrained intermediate times, and a hierarchical physics audit clarifies how physical information is organized and functionally used inside the network.",
+          "validation": "Predictions are benchmarked against finite-element simulations of multi-track laser scanning on bare 304 stainless steel substrates."
+        },
+        "key_terms": [
+          {
+            "en": "laser powder bed fusion",
+            "zh": "激光粉末床熔融"
+          },
+          {
+            "en": "graph neural network",
+            "zh": "图神经网络"
+          },
+          {
+            "en": "thermomechanical field prediction",
+            "zh": "热-力场预测"
+          },
+          {
+            "en": "surrogate model",
+            "zh": "代理模型"
+          },
+          {
+            "en": "physics audit",
+            "zh": "物理审计"
+          },
+          {
+            "en": "interpretability",
+            "zh": "可解释性"
+          },
+          {
+            "en": "finite element simulation",
+            "zh": "有限元仿真"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08855v1",
+      "doi": "",
+      "arxiv_id": "2612.08855v1",
+      "title": "Information Bottleneck Encoded Bidirectional Latent World Model for Predictive Control",
+      "abstract": "Model-based reinforcement learning (MBRL) leverages learned environment models to improve sample efficiency and control reliability, among which world models (WMs) have shown strong potential for complex continuous control. However, most existing WM-based methods rely on unidirectional future prediction, which suffers from error accumulation in long-horizon rollouts, and often encode redundant task-irrelevant information, leading to a degraded ability to resist input noise. In this paper, we propose an Information Bottleneck encoded Bidirectional Latent World Model (IBBL-WM), a unified latent world model framework that jointly couples value-guided representation compression and bidirectional latent regularization for predictive control. In this framework, We first design a value-guided information bottleneck learning method named information bottleneck encoder (IBE) for WMs, which retains the decision-relevant information of the input state while minimizing irrelevant information, thus improving noise robustness. To reduce prediction errors and improve control accuracy, we then construct a bidirectional latent world model (BLWM) and jointly optimize forward and backward prediction networks. Extensive experiments on the DMControl and CARLA benchmarks demonstrate that the proposed method consistently outperforms state-of-the-art MBRL approaches in terms of episode reward, success rate, safety-related metrics, etc., indicating more accurate and effective control.",
+      "authors": [
+        "Xuemin Hu",
+        "Yinkui Liu",
+        "Lejun Xia",
+        "Wei Xie",
+        "Bo Tang",
+        "Long Chen"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08855v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "world model",
+          "model-based reinforcement learning",
+          "reinforcement learning + world model",
+          "reinforcement learning + model-based"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文提出基于信息瓶颈的双向潜在世界模型用于预测控制，属于纯强化学习方法，未涉及工程仿真、FEA或植入体力学，仅可作为世界模型方法论背景参考。",
+        "why_not_core": "This paper only benchmarks on DMControl and CARLA control tasks and contains no FEA/surrogate modeling, no physics simulator for solid mechanics, and no implant or biomechanics context.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "world model",
+          "model-based RL",
+          "information bottleneck",
+          "predictive control",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "现有世界模型多为单向预测，长时程误差累积且编码冗余信息。",
+          "method": "提出值引导信息瓶颈编码器与双向潜在世界模型联合优化前向与后向预测。",
+          "result": "在DMControl与CARLA上回合奖励、成功率与安全性指标均优于现有MBRL方法。",
+          "validation": "在DMControl与CARLA仿真控制基准上对比实验。"
+        },
+        "summary_en": {
+          "motivation": "Conventional world models rely on unidirectional prediction, which accumulates error over long horizons and retains task-irrelevant information that degrades noise robustness.",
+          "method": "The authors couple a value-guided information bottleneck encoder with a bidirectional latent world model that jointly optimizes forward and backward prediction networks.",
+          "result": "The proposed method outperforms state-of-the-art model-based RL baselines on episode reward, success rate, and safety metrics across DMControl and CARLA.",
+          "validation": "Empirical evaluation is conducted on the DMControl and CARLA continuous-control benchmarks against existing MBRL approaches."
+        },
+        "key_terms": [
+          {
+            "en": "world model",
+            "zh": "世界模型"
+          },
+          {
+            "en": "model-based reinforcement learning",
+            "zh": "基于模型的强化学习"
+          },
+          {
+            "en": "information bottleneck",
+            "zh": "信息瓶颈"
+          },
+          {
+            "en": "bidirectional latent regularization",
+            "zh": "双向潜在正则化"
+          },
+          {
+            "en": "predictive control",
+            "zh": "预测控制"
+          },
+          {
+            "en": "long-horizon rollout",
+            "zh": "长时程推演"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08822v1",
+      "doi": "",
+      "arxiv_id": "2612.08822v1",
+      "title": "Recovering Body-Specific Motion in Visual World Models of Cartoon Characters",
+      "abstract": "Latent video world models predict future frames of animated characters. Two characters that look identical can still move differently, because their bodies have different dynamics profiles. For example, a stiff blob and its bouncy twin reach different heights under the same jump command. However, to our knowledge, the stage at which a world model loses such differences between twins has not been traced. A difference can be lost in the encoder, the predictor or the decoder, and silhouette IoU does not show which, because one shared prediction can overlap both twins. We investigated this by decoding true and predicted latents with the same decoder, which was trained only on true latents. We used ToonTwins, a benchmark of cartoon twins that differ only in their dynamics profiles, and animated animals from DeformingThings4D. On both datasets, decoded predicted latents recovered much less of the measured motion than decoded true latents. On ToonTwins, the twin differences were already smaller in the predicted latents before decoding. To reduce this loss, we added a profile-rank loss, which trains the model to rank each character from stiff to bouncy using a short summary of its body. It raised the recovered jump-height difference on ToonTwins from 27% to 51% of the true difference, without a reduction in silhouette IoU.",
+      "authors": [
+        "Amarnath R"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08822v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "world model"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文研究卡通角色视觉世界模型中的身体动力学差异恢复，属于纯RL/世界模型方法，未涉及工程仿真或FEA，与用户方向关联弱。",
+        "why_not_core": "This paper addresses latent video world models for cartoon character dynamics and does not involve engineering simulation, FEA/FEM surrogate modeling, physics-based design optimization, or biomechanics.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "world_model",
+          "video_prediction",
+          "latent_dynamics",
+          "no_engineering_simulation"
+        ],
+        "summary_zh": {
+          "motivation": "探究视觉世界模型在哪一阶段丢失了外观相同角色的动力学差异。",
+          "method": "用仅在真实潜变量上训练的解码器解码预测潜变量，并提出profile-rank损失。",
+          "result": "预测潜变量恢复的运动差异远低于真实潜变量，新损失将跳跃高度差异恢复率从27%提升到51%。",
+          "validation": "在ToonTwins和DeformingThings4D数据集上进行基准测试。"
+        },
+        "summary_en": {
+          "motivation": "The work aims to identify at which stage a latent video world model discards dynamics differences between visually identical characters.",
+          "method": "True and predicted latents are decoded with a decoder trained only on true latents, and a profile-rank loss is introduced to preserve body-specific dynamics.",
+          "result": "Predicted latents recover substantially less motion than true latents, and the proposed loss raises recovered jump-height differences from 27% to 51% without degrading silhouette IoU.",
+          "validation": "The approach is evaluated on the ToonTwins benchmark and animated animals from DeformingThings4D."
+        },
+        "key_terms": [
+          {
+            "en": "world model",
+            "zh": "世界模型"
+          },
+          {
+            "en": "latent dynamics",
+            "zh": "潜变量动力学"
+          },
+          {
+            "en": "video prediction",
+            "zh": "视频预测"
+          },
+          {
+            "en": "profile-rank loss",
+            "zh": "轮廓排序损失"
+          },
+          {
+            "en": "silhouette IoU",
+            "zh": "轮廓交并比"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08809v1",
+      "doi": "",
+      "arxiv_id": "2612.08809v1",
+      "title": "PanoPact: Grounding Video World Models with Panoramic Memory",
+      "abstract": "Video world models generate realistic walkthrough videos of diverse scenes, given input images or videos. Where the new camera looks at space the input never observed, models invent content, and a model that invents it independently for every video shows a different scene each time. Memories such as point-cloud caches or retrieved frames address this by carrying generated content from one video to the next, but they hold only what earlier videos happened to pass. We instead propose PanoPact, which generates unobserved content once, before any new video, and stores it as panoramas. In a first stage, a video model turns one input video of an indoor scene into 360-degree panoramas along its camera path, which reproduce what the video observed and fill in the rest. In a second stage, a video model generates videos along new camera paths conditioned on these panoramas. On held-out houses, two videos that pass through the same unobserved space agree at 32.9 dB PSNR, against 19.4 dB for the most consistent existing method, and remain the most consistent when the trajectories are shifted by up to 50 cm (LPIPS 0.29 against 0.48). PanoPact thus acts as a persistent scene memory and allows the video world model to show the same scene along different trajectories, even in space the input video never observed. Project page: https://panopact.github.io/",
+      "authors": [
+        "Victor Tipkemper",
+        "Nedko Savov",
+        "Luc Van Gool",
+        "Daniel Cremers",
+        "Xi Wang"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08809v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "world model"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文是视频世界模型与全景场景记忆方法，与工程仿真、FEA代理模型或植入物力学无直接关联，仅作为世界模型方法学背景。",
+        "why_not_core": "This paper builds a video world model with panoramic scene memory for view-consistent walkthrough generation; it contains no engineering simulation, no FEA/surrogate modeling, no physics simulator coupling, and no design optimization.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "video world model",
+          "panoramic memory",
+          "scene consistency",
+          "generative video",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "视频世界模型在新视角处会凭空生成不一致内容，现有记忆机制覆盖不足。",
+          "method": "先用视频模型沿相机路径生成360度全景作为持久场景记忆，再以其为条件生成新轨迹视频。",
+          "result": "在未观测空间两条轨迹间达到32.9 dB PSNR一致性，显著优于现有方法的19.4 dB。",
+          "validation": "在留出房屋场景上以PSNR与LPIPS定量评测轨迹一致性。"
+        },
+        "summary_en": {
+          "motivation": "Video world models hallucinate inconsistent content in unobserved regions, and existing memory caches only retain what prior videos happened to traverse.",
+          "method": "A two-stage pipeline first converts an input video into 360-degree panoramas along the camera path and then conditions new-trajectory video generation on these panoramas.",
+          "result": "Videos through the same unobserved space agree at 32.9 dB PSNR versus 19.4 dB for the strongest baseline, and consistency persists under trajectory shifts up to 50 cm.",
+          "validation": "Quantitative evaluation on held-out houses using PSNR and LPIPS consistency metrics across trajectories."
+        },
+        "key_terms": [
+          {
+            "en": "video world model",
+            "zh": "视频世界模型"
+          },
+          {
+            "en": "panoramic memory",
+            "zh": "全景记忆"
+          },
+          {
+            "en": "scene consistency",
+            "zh": "场景一致性"
+          },
+          {
+            "en": "novel view synthesis",
+            "zh": "新视角合成"
+          },
+          {
+            "en": "trajectory conditioning",
+            "zh": "轨迹条件生成"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08735v1",
+      "doi": "",
+      "arxiv_id": "2612.08735v1",
+      "title": "When to Trust Your AI Co-Scientist? Learning Prior Reliability in Closed-Loop Bayesian Optimization",
+      "abstract": "AI \"co-scientists\" can accelerate scientific discovery by proposing experimental candidates using knowledge distilled from scientific literature and other pretraining data. However, their guidance can be unreliable on under-studied targets, and the extent to which a model has relevant knowledge of a given target is generally unknown in advance. To address this, we propose HARIBO, a simple and interpretable framework that learns the reliability of an AI co-scientist's prior from experimental observations. Specifically, HARIBO adds the prior as a single feature in a Bayesian optimization (BO) surrogate and learns its coefficient through ridge regression with a closed-form solution. This coefficient provides a direct, interpretable measure of the prior's contribution beyond the candidate features, allowing the surrogate to exploit, ignore, or invert its guidance. Across gene perturbation, protein variant effects, and antibody developability, with priors from LLM agents and domain-specific foundation models, HARIBO improves on BO when the prior is informative and matches it when uninformative. Under a systematically misleading prior, it learns to reverse the guidance and remains above BO, while the evaluated prior-weighting baselines fall below it. HARIBO achieves these results with a prior obtained only once before experiment, using 32-34x fewer calls and 28-234x fewer tokens on gene screens than querying the agent every round. By learning prior reliability from experimental feedback, HARIBO enables AI co-scientists to enter discovery loops more safely and efficiently.",
+      "authors": [
+        "Sukwon Yun",
+        "Xiaojian Chen",
+        "Su-In Lee"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08735v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "Bayesian optimization"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Skim only",
+        "relevance_to_user": "该文提出在贝叶斯优化代理模型中学习先验可靠性的框架，其采样效率与不确定性处理思路可迁移到有限元代理建模与植入体设计优化。",
+        "why_not_core": "It targets closed-loop Bayesian optimization for biological discovery (gene perturbation, protein variants, antibodies) with no FEA, no solid-mechanics surrogate, no implant or biomechanics context, and no contact/stress-shielding validation.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": true,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "Bayesian optimization",
+          "surrogate modeling",
+          "prior reliability",
+          "sample efficiency",
+          "LLM co-scientist"
+        ],
+        "summary_zh": {
+          "motivation": "AI共同科学家给出的先验在陌生目标上可能不可靠，且可靠性事先未知。",
+          "method": "将先验作为贝叶斯优化代理模型的单一特征，用岭回归闭式解学习其系数以度量可靠性。",
+          "result": "先验有效时优于标准BO，误导时可学会反转，且调用次数与token消耗大幅降低。",
+          "validation": "在基因扰动、蛋白变体效应和抗体可开发性等任务上做仿真对比验证。"
+        },
+        "summary_en": {
+          "motivation": "AI co-scientists can propose candidates from distilled knowledge, but the reliability of their guidance on under-studied targets is unknown a priori.",
+          "method": "The prior is injected as a single feature into a Bayesian optimization surrogate, and its coefficient is learned via ridge regression with a closed-form solution to quantify reliability.",
+          "result": "The framework improves over standard BO when the prior is informative, matches it when uninformative, and can invert misleading guidance while cutting query and token costs substantially.",
+          "validation": "Evaluated on gene perturbation, protein variant effect, and antibody developability tasks using LLM and foundation-model priors."
+        },
+        "key_terms": [
+          {
+            "en": "Bayesian optimization",
+            "zh": "贝叶斯优化"
+          },
+          {
+            "en": "surrogate model",
+            "zh": "代理模型"
+          },
+          {
+            "en": "prior reliability",
+            "zh": "先验可靠性"
+          },
+          {
+            "en": "ridge regression",
+            "zh": "岭回归"
+          },
+          {
+            "en": "sample efficiency",
+            "zh": "采样效率"
+          },
+          {
+            "en": "closed-loop optimization",
+            "zh": "闭环优化"
+          },
+          {
+            "en": "uncertainty quantification",
+            "zh": "不确定性量化"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.08706v1",
+      "doi": "",
+      "arxiv_id": "2612.08706v1",
+      "title": "Physics-Informed Neural Networks for Field-Scale Groundwater Flow in Heterogeneous Aquifers: Multi-Scale Fourier Features and a Head-Stream Function Formulation",
+      "abstract": "Physics-informed neural networks (PINNs) embed governing equations into network training, providing a mesh-free framework for groundwater simulation and inversion. However, subsurface applications have focused largely on synthetic problems, and PINN accuracy on strongly heterogeneous, field-scale aquifer models remains uncertain. We identify two error mechanisms that intensify as the correlation length of the conductivity field decreases. First, spectral bias limits the ability of standard networks to resolve fine-scale conductivity variations; we mitigate this bias using a multi-scale network with learnable Fourier features. Second, the strong-form PINN loss exhibits frequency error bias: because its residual contains second derivatives of the head, it penalizes fine-scale head errors far more strongly than the large-scale errors that control regional flow. To address this issue, we introduce the head--stream function PINN (HSF-PINN), in which the Darcy flux is represented as the curl of a stream function. Mass conservation and all Dirichlet and Neumann boundary conditions therefore hold by construction. The HSF-PINN loss involves only first derivatives and provides energy-norm measures of the head and flux errors. On a groundwater flow model of the $1{,}517$~km$^2$ Hanford Site, with a transmissivity contrast of approximately $9\\times10^5$, the HSF-PINN reduces the head root-mean-square error from $2.29$~m for the strong-form PINN to $0.025$~m under identical training budgets, and reduces the relative $\\ell^2$ flux error from $1.53$ to $0.14$. These results demonstrate that addressing both biases enables accurate PINN solutions of a strongly heterogeneous, field-scale flow problem, supporting further development toward site-specific inverse and uncertainty quantification problems.",
+      "authors": [
+        "Yifei Zong",
+        "Alexandre M. Tartakovsky"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.08706v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG",
+        "math.NA"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "PINN",
+          "uncertainty quantification"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Skim only",
+        "relevance_to_user": "该文提出多尺度傅里叶特征与头-流函数PINN公式，可迁移到生物力学FEA代理建模中处理强非均质场与高频误差。",
+        "why_not_core": "No biomedical or implant context, no FEA solid-mechanics validation, and no uncertainty quantification or design-optimization constraints are addressed.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "PINN",
+          "Fourier features",
+          "spectral bias",
+          "stream function",
+          "heterogeneous media"
+        ],
+        "summary_zh": {
+          "motivation": "标准PINN在强非均质场尺度问题上精度不足，存在谱偏差与频率误差偏置。",
+          "method": "采用可学习多尺度傅里叶特征网络，并以流函数表示达西通量构建头-流函数PINN。",
+          "result": "在Hanford场地模型中水头RMSE由2.29 m降至0.025 m，通量相对误差由1.53降至0.14。",
+          "validation": "在1517平方公里强非均质含水层数值算例上对比强形式PINN。"
+        },
+        "summary_en": {
+          "motivation": "Standard PINNs degrade on strongly heterogeneous field-scale problems due to spectral bias and frequency-dependent error weighting in the strong-form residual.",
+          "method": "A multi-scale network with learnable Fourier features is combined with a head-stream function formulation in which Darcy flux is the curl of a stream function, enforcing mass conservation and boundary conditions by construction.",
+          "result": "On a 1,517 km² aquifer model with transmissivity contrast near 9×10⁵, head RMSE dropped from 2.29 m to 0.025 m and relative flux error from 1.53 to 0.14 under equal training budgets.",
+          "validation": "Numerical comparison against a strong-form PINN on a field-scale heterogeneous groundwater flow case."
+        },
+        "key_terms": [
+          {
+            "en": "physics-informed neural network",
+            "zh": "物理信息神经网络"
+          },
+          {
+            "en": "Fourier features",
+            "zh": "傅里叶特征"
+          },
+          {
+            "en": "spectral bias",
+            "zh": "谱偏差"
+          },
+          {
+            "en": "stream function",
+            "zh": "流函数"
+          },
+          {
+            "en": "heterogeneous aquifer",
+            "zh": "非均质含水层"
+          },
+          {
+            "en": "uncertainty quantification",
+            "zh": "不确定性量化"
+          },
+          {
+            "en": "surrogate modeling",
+            "zh": "代理建模"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7224792351",
+      "doi": "10.3390/ma19235212",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "New Spherical Yttrium-Microalloyed Ti–6Al–7Nb Powder as a Feedstock for Laser Powder Bed Fusion: Ultrasonic Atomization and Material Characterization",
+      "abstract": "Spherical powder of a new yttrium-microalloyed Ti–6Al–7Nb alloy (nominal Ti–6Al–7Nb–0.3Y; 0.053 wt.% Y retained according to ICP-OES) was produced by ultrasonic atomization (UA) and sieved into <63 µm (d50 ≈ 53 µm) and 63–125 µm (d50 ≈ 82 µm) fractions, which were characterized as potential feedstock for laser powder bed fusion (LPBF). Spreading behavior, LPBF buildability, biological response and implant performance were outside the scope of this study. Both fractions had a near-ideal powder sphericity coefficient (PSC = 1.01 ± 0.01) with no detectable satellites or internal pores, flow times of 26.8–28.0 s/50 g and apparent densities of 2.35–2.45 g/cm3 (51–53% of true density), comparable to those of commercial powder-bed feedstocks. XRD revealed only the hexagonal α(α′)-Ti phase (α and α′ cannot be distinguished by laboratory XRD), with a microstrain of 0.45–0.55%. Nanoindentation gave an indentation hardness of 4.66–5.28 GPa, higher than that of LPBF Ti–6Al–4V (3.66 GPa), and apparent indentation moduli of 81–82 GPa (mean values) and up to 107–134 GPa on the most rigidly supported particles; these moduli are affected by the compliance of the mounting resin and do not represent the intrinsic modulus of the alloy. Simultaneous thermal analysis showed that the powder was stable up to 450 °C in all atmospheres and oxidized rapidly in air above 720 °C; the mass gains at 1195 °C were 23.2–25.7% in air, 4.9–6.8% in N2 and 1.7–2.1% in nominally high-purity Ar, the latter indicating a higher effective oxidant level in the furnace than nominal. The measured composition deviated from the nominal one: ICP-OES gave 4.76–5.83 wt.% Al, 4.86–5.14 wt.% Nb and only 0.053 wt.% Y (0.11–0.12 wt.% by semi-quantitative XRF), together with 0.34–0.60 wt.% Fe, which exceeds the 0.25 wt.% limit for implant-grade Ti–6Al–7Nb. The powder contained 0.69–0.74 wt.% oxygen, well beyond the scavenging capacity of the retained yttrium, together with 0.09–0.12 wt.% nitrogen and 0.013–0.015 wt.% hydrogen.",
+      "authors": [
+        "Alexander S. Anokhin",
+        "Elena V. Kukueva",
+        "Maria Chuvikina",
+        "Alexander Shokodko",
+        "Anatoly Konovalov",
+        "Andrey Kirsankin",
+        "Elena Ermakova",
+        "Svetlana Strelnikova",
+        "Stepan Kupreenko",
+        "Леонід ФЕДОРЕНКО",
+        "Stanislav V. Chernyshikhin",
+        "Joardar Joydip"
+      ],
+      "first_author_affiliation": "Baikov Institute of Metallurgy and Materials Science (IMET RAS), Leninsky Prospect 49, Moscow 119334, Russia",
+      "corresponding_authors": [
+        {
+          "name": "Alexander S. Anokhin",
+          "affiliation": "Baikov Institute of Metallurgy and Materials Science (IMET RAS), Leninsky Prospect 49, Moscow 119334, Russia"
+        }
+      ],
+      "venue": "Materials",
+      "venue_id": "S18714766",
+      "venue_issn_l": "1996-1944",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.3390/ma19235212",
+      "cited_by_count": 0,
+      "concepts": [
+        "Materials science",
+        "Sphericity",
+        "Nanoindentation",
+        "Fusion",
+        "Alloy",
+        "Characterization (materials science)",
+        "Composite material",
+        "Ultrasonic sensor",
+        "Elastic modulus",
+        "Laser",
+        "Metallurgy",
+        "Thermal stability",
+        "Indentation hardness",
+        "Modulus",
+        "Young's modulus"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "am_biomedical"
+      ],
+      "direction": "am_biomedical",
+      "direction_name": "AM Biomedical Materials",
+      "routing_matches": {
+        "am_biomedical": [
+          "LPBF",
+          "laser powder bed fusion",
+          "LPBF + implant"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该文仅表征Ti-6Al-7Nb-Y粉末原料，未涉及LPBF成形、多孔结构、力学测试或骨整合，与AM生物医学材料方向关联很弱。",
+        "why_not_core": "This paper only characterizes atomized powder feedstock and explicitly excludes LPBF buildability, spreading, biological response, and implant performance, so it provides no porous structure, no mechanical/fatigue testing, and no osseointegration data.",
+        "validation_kind": "mechanical_testing",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "powder feedstock",
+          "Ti-6Al-7Nb",
+          "ultrasonic atomization",
+          "LPBF precursor",
+          "nanoindentation"
+        ],
+        "summary_zh": {
+          "motivation": "为LPBF开发含钇微合金化的新型Ti-6Al-7Nb球形粉末原料。",
+          "method": "用超声雾化制备粉末并筛分为两级，表征形貌、流动性、物相、纳米压痕与热稳定性。",
+          "result": "粉末球形度好、流动性接近商用粉，但Y残留极低、Fe与O超标，成分偏离植入级要求。",
+          "validation": "粉末级理化与纳米压痕表征，未做LPBF成形或力学测试。"
+        },
+        "summary_en": {
+          "motivation": "The study aims to produce and qualify a new yttrium-microalloyed Ti–6Al–7Nb spherical powder as a candidate feedstock for laser powder bed fusion.",
+          "method": "Powder was fabricated by ultrasonic atomization, sieved into two size fractions, and characterized for morphology, flowability, phase composition, nanoindentation response, and thermal oxidation behavior.",
+          "result": "Both fractions showed near-ideal sphericity and commercial-like flowability, but retained yttrium was far below nominal while iron and oxygen exceeded implant-grade limits, indicating compositional deviation.",
+          "validation": "Validation was limited to powder-level physicochemical and nanoindentation characterization, with no LPBF builds or mechanical testing."
+        },
+        "key_terms": [
+          {
+            "en": "ultrasonic atomization",
+            "zh": "超声雾化"
+          },
+          {
+            "en": "powder feedstock",
+            "zh": "粉末原料"
+          },
+          {
+            "en": "sphericity coefficient",
+            "zh": "球形度系数"
+          },
+          {
+            "en": "nanoindentation",
+            "zh": "纳米压痕"
+          },
+          {
+            "en": "microalloying",
+            "zh": "微合金化"
+          },
+          {
+            "en": "flowability",
+            "zh": "流动性"
+          },
+          {
+            "en": "oxygen content",
+            "zh": "氧含量"
+          },
+          {
+            "en": "laser powder bed fusion",
+            "zh": "激光粉末床熔融"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7225585567",
+      "doi": "10.3390/aerospace13121147",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "A Simplified Friction-Map Reconstruction Method for Electromechanical Actuators with a Load-Augmented Physics-Informed Neural Network",
+      "abstract": "Friction monitoring is essential for the precision control and fault diagnosis of electromechanical actuators (EMAs). This paper presents a friction estimator that reconstructs friction under various loads and velocities solely from motor current signals. The estimator consists of a preprocessing stage and an extrapolation training stage using a physics-informed neural network (PINN). In the preprocessing stage, basic Stribeck parameters are estimated from no-load constant-speed measurements. In the extrapolation training stage, a load-augmented Stribeck law is embedded as a soft constraint within the PINN, and friction is distinguished from reflected load torque by its velocity-structured baseline. Because the load dependence is encoded in the physical law, the estimator extrapolates to loads absent from training, reconstructing the friction map from limited samples; a theoretical analysis derives the conditions for well-posed extrapolation. In dynamic simulations, the preprocessing stage estimates the base Stribeck parameters with a mean relative error of 0.87%. On graded load-extrapolation experiments, the constrained PINN keeps the mean relative error close to 1% at loads far beyond the maximum training load, about 90% lower than data-driven methods, and it predicts friction in untrained dynamic processes with a mean relative error below 4.8%. Few quasi-static points thus suffice to reconstruct the full velocity–load friction map without force or torque sensors, and periodic re-estimation can track friction over the service life.",
+      "authors": [
+        "Peng Yang",
+        "Bingchu Li",
+        "Kuanhao Gu",
+        "Bei Lu"
+      ],
+      "first_author_affiliation": "School of Aeronautics and Astronautics, Shanghai Jiao Tong University, Dongchuan Road, Minhang District, Shanghai 200240, China",
+      "corresponding_authors": [
+        {
+          "name": "Bingchu Li",
+          "affiliation": "School of Mechanical Engineering, University of Shanghai for Science and Technology, Jungong Road, Yangpu District, Shanghai 200243, China"
+        }
+      ],
+      "venue": "Aerospace",
+      "venue_id": "S4210169245",
+      "venue_issn_l": "2226-4310",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.3390/aerospace13121147",
+      "cited_by_count": 0,
+      "concepts": [
+        "Control theory (sociology)",
+        "Extrapolation",
+        "Estimator",
+        "Actuator",
+        "Torque",
+        "Artificial neural network",
+        "Engineering",
+        "Computer science",
+        "Mean squared error",
+        "Preprocessor",
+        "Fault (geology)",
+        "Constraint (computer-aided design)",
+        "Control engineering",
+        "Approximation error",
+        "Mathematics"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "physics-informed neural network",
+          "PINN"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Skim only",
+        "relevance_to_user": "该文用载荷增强PINN从有限样本外推摩擦图，其物理约束嵌入与少样本外推思路可迁移到植入物接触力学或代理建模，但应用域为机电作动器而非生物力学。",
+        "why_not_core": "It addresses friction estimation in electromechanical actuators, with no FEA surrogate for solid mechanics, no implant or bone-implant interface mechanics, and no biomechanical validation.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "physics-informed neural network",
+          "friction modeling",
+          "load extrapolation",
+          "few-shot surrogate",
+          "Stribeck law"
+        ],
+        "summary_zh": {
+          "motivation": "机电作动器摩擦监测依赖力矩传感器且样本昂贵，需少样本重建摩擦图。",
+          "method": "先用空载恒速数据估Stribeck参数，再将载荷增强Stribeck律作为软约束嵌入PINN外推训练。",
+          "result": "基参数平均相对误差0.87%，远超训练载荷处误差约1%，未训练动态过程误差低于4.8%。",
+          "validation": "基于动态仿真与分级载荷外推实验进行数值验证。"
+        },
+        "summary_en": {
+          "motivation": "Friction monitoring in electromechanical actuators typically requires torque sensors and dense sampling, motivating reconstruction from limited current signals.",
+          "method": "A load-augmented Stribeck law is embedded as a soft physics constraint in a PINN, with base parameters pre-estimated from no-load constant-speed data to separate friction from reflected load torque.",
+          "result": "The estimator achieves sub-1% mean relative error on base parameters and near-1% error at loads far beyond the training range, roughly 90% lower than purely data-driven baselines.",
+          "validation": "The approach is assessed through dynamic simulations and graded load-extrapolation experiments rather than physical bench testing."
+        },
+        "key_terms": [
+          {
+            "en": "physics-informed neural network",
+            "zh": "物理信息神经网络"
+          },
+          {
+            "en": "Stribeck friction law",
+            "zh": "Stribeck摩擦定律"
+          },
+          {
+            "en": "load extrapolation",
+            "zh": "载荷外推"
+          },
+          {
+            "en": "soft constraint",
+            "zh": "软约束"
+          },
+          {
+            "en": "electromechanical actuator",
+            "zh": "机电作动器"
+          },
+          {
+            "en": "friction map reconstruction",
+            "zh": "摩擦图重建"
+          },
+          {
+            "en": "few-shot surrogate",
+            "zh": "少样本代理模型"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7243047022",
+      "doi": "10.1016/j.matchemphys.2026.133457",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "Masking strategy for selective plasma electrolytic polishing of additively manufactured Ti-6Al-4V orthopedic implants",
+      "abstract": "",
+      "authors": [
+        "Adel Ghezri",
+        "Yan vincent Scholl",
+        "Nicolas Strahm",
+        "Thomas Nelis",
+        "Jürgen Burger",
+        "Cedric Bessire"
+      ],
+      "first_author_affiliation": "School of Biomedical and Precision Engineering, Bern University, 3010, Bern, Switzerland",
+      "corresponding_authors": [
+        {
+          "name": "Adel Ghezri",
+          "affiliation": "School of Biomedical and Precision Engineering, Bern University, 3010, Bern, Switzerland"
+        }
+      ],
+      "venue": "Materials Chemistry and Physics",
+      "venue_id": "S5707928",
+      "venue_issn_l": "0254-0584",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.1016/j.matchemphys.2026.133457",
+      "cited_by_count": 0,
+      "concepts": [
+        "Polishing",
+        "Masking (illustration)",
+        "Materials science",
+        "Electrolyte",
+        "Biomedical engineering",
+        "Composite material",
+        "Plasma",
+        "Orthopedic surgery",
+        "Optoelectronics"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "am_biomedical"
+      ],
+      "direction": "am_biomedical",
+      "direction_name": "AM Biomedical Materials",
+      "routing_matches": {
+        "am_biomedical": [
+          "Ti-6Al-4V"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Direct",
+        "read_action": "Save for project",
+        "relevance_to_user": "该文针对增材制造Ti-6Al-4V骨科植入物的等离子电解抛光遮蔽策略，与AM生物医学材料方向中的表面后处理与骨整合相关。",
+        "why_not_core": "It focuses on masking for selective plasma electrolytic polishing and does not link porous structure to stress shielding, nor report fatigue or osseointegration outcomes.",
+        "validation_kind": "mechanical_testing",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "plasma electrolytic polishing",
+          "Ti-6Al-4V",
+          "additive manufacturing",
+          "surface finishing",
+          "orthopedic implants"
+        ],
+        "summary_zh": {
+          "motivation": "增材制造钛植入物表面粗糙，需局部抛光以兼顾功能与精度。",
+          "method": "采用遮蔽策略实现选区等离子电解抛光并评估表面质量。",
+          "result": "遮蔽可实现局部抛光控制，改善选定区域表面形貌。",
+          "validation": "通过表面形貌与材料表征实验验证。"
+        },
+        "summary_en": {
+          "motivation": "As-built additively manufactured titanium implants require localized surface finishing while preserving geometry in functional regions.",
+          "method": "A masking strategy is developed to confine plasma electrolytic polishing to selected zones of LPBF Ti-6Al-4V orthopedic implants.",
+          "result": "The masking approach enables spatially controlled polishing and improves surface morphology in targeted areas.",
+          "validation": "Surface morphology and material characterization experiments are used to assess polishing outcomes."
+        },
+        "key_terms": [
+          {
+            "en": "plasma electrolytic polishing",
+            "zh": "等离子电解抛光"
+          },
+          {
+            "en": "masking strategy",
+            "zh": "遮蔽策略"
+          },
+          {
+            "en": "Ti-6Al-4V",
+            "zh": "钛合金Ti-6Al-4V"
+          },
+          {
+            "en": "additive manufacturing",
+            "zh": "增材制造"
+          },
+          {
+            "en": "surface roughness",
+            "zh": "表面粗糙度"
+          },
+          {
+            "en": "orthopedic implant",
+            "zh": "骨科植入物"
+          },
+          {
+            "en": "ossointegration",
+            "zh": "骨整合"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7243953169",
+      "doi": "10.22037/ijmtfm.v16.54074",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "Calibrated Stacking with Class-Conditional Conformal Prediction and Counterfactual Explanations for Trustworthy Breast Cancer Cytology Diagnosis",
+      "abstract": "Background: Machine-learning classifiers for breast cytology achieve high accuracy, but accuracy does not indicate the trustworthiness of predictions. We developed a classification method that is calibrated, can flag uncertain cases, and explains its predictions. Methods: Redundant features were eliminated from the Wisconsin Diagnostic Breast Cancer (WDBC) set using correlation clustering; five learners were stacked, and Platt scaling was used to recalibrate them; ambiguous cases were flagged for the Wisconsin Diagnostic Breast Cancer (WDBC) set using Mondrian conformal prediction. Shapley values and counterfactuals explain decisions. Thirty stratified splits were averaged. Results: The calibrated stack achieved an accuracy of 97.60 ± 1.15% and an AUC of 99.61 ± 0.38%, which were not statistically different from logistic regression (p = 0.963). Mondrian prediction at a 95% target covered 97.5 ± 3.0% of malignant cases (95.5% for the standard version) and made correct decisions in 90.7% of cases, with 98.0% accuracy. The worst perimeter, worst texture, and area errors were the most influential. Conclusion: When to trust the model and when to refer: near the accuracy ceiling on WDBC, calibration, class conditional coverage, and explanations. The system needs to support, rather than replace, the cytopathologist and must be externally validated.",
+      "authors": [
+        "Jagadeesan Nallathambi",
+        "Paidi Annan Naidu",
+        "Garaga Srilakshmi",
+        "Padma Balakrishna",
+        "Ramakrishna Basude"
+      ],
+      "first_author_affiliation": "Malla Reddy Engineering College for Women",
+      "corresponding_authors": [
+        {
+          "name": "Jagadeesan Nallathambi",
+          "affiliation": "Malla Reddy Engineering College for Women"
+        }
+      ],
+      "venue": "International Journal of Medical Toxicology and Forensic Medicine",
+      "venue_id": "S2764962686",
+      "venue_issn_l": "2251-8762",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.22037/ijmtfm.v16.54074",
+      "cited_by_count": 0,
+      "concepts": [
+        "Counterfactual thinking",
+        "Medicine",
+        "Breast cancer",
+        "Trustworthiness",
+        "Set (abstract data type)",
+        "Logistic regression",
+        "Statistics",
+        "Scaling",
+        "Class (philosophy)",
+        "Artificial intelligence",
+        "Gradient boosting",
+        "Mondrian"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "conformal prediction"
+        ]
+      },
+      "llm": {
+        "priority": "Exclude",
+        "relevance_level": "Peripheral",
+        "read_action": "Ignore",
+        "relevance_to_user": "该论文是乳腺癌细胞学分类的校准与可解释性研究，与FEA代理建模、仿真采样效率或植入物力学设计无直接关联。",
+        "why_not_core": "This paper performs tabular ML classification on the WDBC cytology dataset with conformal prediction and SHAP explanations; it contains no FEA, no surrogate modeling of expensive simulations, no constraint handling in design optimization, and no biomechanics or implant context.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": true,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "conformal prediction",
+          "calibration",
+          "breast cancer classification",
+          "explainability",
+          "tabular ML"
+        ],
+        "summary_zh": {
+          "motivation": "高准确率不足以说明乳腺癌细胞学分类模型的可信度。",
+          "method": "用相关聚类去冗余、堆叠五个学习器并Platt校准，结合Mondrian保形预测标记不确定样本。",
+          "result": "校准堆叠达到97.60%准确率和99.61% AUC，95%目标下恶性病例覆盖97.5%。",
+          "validation": "在WDBC数据集上做30次分层划分的数值基准评估。"
+        },
+        "summary_en": {
+          "motivation": "High classification accuracy alone does not establish that a cytology model's predictions can be trusted in clinical use.",
+          "method": "Redundant WDBC features were removed via correlation clustering, five learners were stacked and Platt-recalibrated, and Mondrian conformal prediction flagged ambiguous cases with SHAP and counterfactual explanations.",
+          "result": "The calibrated stack reached 97.60% accuracy and 99.61% AUC, with class-conditional coverage of 97.5% for malignant cases at a 95% target.",
+          "validation": "Evaluation relied on thirty stratified splits of the WDBC tabular benchmark dataset."
+        },
+        "key_terms": [
+          {
+            "en": "conformal prediction",
+            "zh": "保形预测"
+          },
+          {
+            "en": "Platt scaling",
+            "zh": "Platt校准"
+          },
+          {
+            "en": "stacking ensemble",
+            "zh": "堆叠集成"
+          },
+          {
+            "en": "counterfactual explanation",
+            "zh": "反事实解释"
+          },
+          {
+            "en": "Shapley value",
+            "zh": "沙普利值"
+          },
+          {
+            "en": "class-conditional coverage",
+            "zh": "类条件覆盖率"
+          },
+          {
+            "en": "Wisconsin Diagnostic Breast Cancer",
+            "zh": "威斯康星乳腺癌诊断数据集"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7247603198",
+      "doi": "10.3390/math14234495",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "How Reviews Organize Surrogate-Assisted Evolutionary Computation: A Critical Narrative Synthesis of Taxonomies, Design Choices, and Open Challenges",
+      "abstract": "Surrogate-assisted evolutionary computation (SAEC) surveys often appear to offer competing taxonomies because they classify different levels of an expensive optimization system. We develop and apply a six-axis crosswalk comprising problem conditions, prediction target, surrogate architecture, model management, infill selection, and evolutionary coupling. A transparent narrative map assigns principal and supporting organizing questions to 23 review and methodological taxonomy sources, provides section-level source anchors, and reconstructs established classification categories, including approximation levels, surrogate-assisted optimization subframeworks, and absolute/relative fitness models. A formal design tuple and budget-aware batch equations support a generation-level call allocation separability test which tests whether realized evaluation counts and costs respond to new evaluation outcomes when exogenous random choices are held fixed. This test distinguishes fixed quotas from rank-adaptive stopping, while contrasting prediction losses help to clarify the role of learned targets. The resulting map reveals that approximation level, output semantics, model arrangement, and selection coupling can coexist in an algorithm rather than competing as exclusive taxonomies. We connect these decisions to Bayesian optimization, response surface methods, offline data-driven evolution, and discrete model-based search, then derive evaluation requirements for fidelity, constraints, parallelization, transfer, and scalability.",
+      "authors": [
+        "Yourim Yoon",
+        "Yong-Hyuk Kim"
+      ],
+      "first_author_affiliation": "Department of Computer Engineering, Gachon University, 1342 Seongnamdaero, Sujeong-gu, Seongnam-si 13120, Gyeonggi-do, Republic of Korea",
+      "corresponding_authors": [],
+      "venue": "Mathematics",
+      "venue_id": "S4210192031",
+      "venue_issn_l": "2227-7390",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.3390/math14234495",
+      "cited_by_count": 0,
+      "concepts": [
+        "Computer science",
+        "Selection (genetic algorithm)",
+        "Artificial intelligence",
+        "Evolutionary computation",
+        "Machine learning",
+        "Taxonomy (biology)",
+        "Evolutionary algorithm",
+        "Principal (computer security)",
+        "Narrative",
+        "Tuple",
+        "Bayesian probability",
+        "Bayesian optimization",
+        "Fitness landscape",
+        "Test (biology)",
+        "Computation",
+        "Flexibility (engineering)"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "Bayesian optimization",
+          "surrogate-assisted optimization"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该文是替代模型辅助进化计算的综述性分类学梳理，与FEA代理建模的采样效率、约束优化和UQ仅间接相关。",
+        "why_not_core": "It is a narrative taxonomy review of SAEC surveys with no FEA benchmark, no surrogate accuracy/UQ experiments, no constraint-handling demonstration, and no implant or biomechanics application.",
+        "validation_kind": "none",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": true
+        },
+        "tags": [
+          "surrogate-assisted optimization",
+          "evolutionary computation",
+          "taxonomy review",
+          "model management",
+          "Bayesian optimization"
+        ],
+        "summary_zh": {
+          "motivation": "现有替代模型辅助进化计算综述分类标准不一，难以横向比较。",
+          "method": "构建六轴交叉映射框架，将23篇综述与方法学文献按问题条件、预测目标、代理架构等维度归类。",
+          "result": "表明近似层级、输出语义与选择耦合可共存而非互斥，并给出保真度、约束与并行化的评估需求。",
+          "validation": "仅做文献叙事综合与形式化设计元组推导，无实验验证。"
+        },
+        "summary_en": {
+          "motivation": "Surveys of surrogate-assisted evolutionary computation appear to conflict because they classify different levels of the same expensive optimization system.",
+          "method": "A six-axis crosswalk spanning problem conditions, prediction target, surrogate architecture, model management, infill selection, and evolutionary coupling is constructed and applied to 23 review and taxonomy sources with section-level anchors.",
+          "result": "Approximation level, output semantics, model arrangement, and selection coupling are shown to coexist rather than compete, and evaluation requirements for fidelity, constraints, parallelization, transfer, and scalability are derived.",
+          "validation": "The work is a narrative literature synthesis with formal design-tuple and budget-aware batch equations, without empirical benchmarking."
+        },
+        "key_terms": [
+          {
+            "en": "surrogate-assisted evolutionary computation",
+            "zh": "替代模型辅助进化计算"
+          },
+          {
+            "en": "infill selection",
+            "zh": "填充点选择"
+          },
+          {
+            "en": "model management",
+            "zh": "模型管理"
+          },
+          {
+            "en": "Bayesian optimization",
+            "zh": "贝叶斯优化"
+          },
+          {
+            "en": "response surface method",
+            "zh": "响应面法"
+          },
+          {
+            "en": "fidelity",
+            "zh": "保真度"
+          },
+          {
+            "en": "constraint handling",
+            "zh": "约束处理"
+          },
+          {
+            "en": "taxonomy",
+            "zh": "分类学"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7247677428",
+      "doi": "10.3390/machines14121454",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "Experimental Validation of Nonlinear Model Predictive Motion Control for a Holonomic Mecanum-Wheeled Robot",
+      "abstract": "This work presents a nonlinear model predictive control (NMPC) framework for trajectory tracking with reactive obstacle avoidance on a holonomic Mecanum-wheeled robot (MWR), experimentally validated rather than in simulation only. The controller augments the holonomic kinematics with an identified first-order actuator model, enforces obstacle clearance through soft constraints with slack variables, and is solved using the CasADi/IPOPT toolchain on an off-board computer communicating with the robot over ROS. State feedback is provided by the onboard extended Kalman filter (EKF), which is used to fuse wheel odometry with an inertial measurement unit (IMU) to estimate the robot pose. Obstacle avoidance emerges from the balance between tracking and clearance penalties, without an explicit avoidance planner. Across simulation and 31 hardware runs in five experimental scenarios, including waypoints or a sinusoidal trajectory with static and moving obstacles, the platform completes tracking and obstacle avoidance in all runs without physical contact. Finally, tracking error is reported in two frames: below 0.05 m in the state-estimator frame after each waypoint hold, and up to 0.10 m against tape measurements on the floor. The difference between the errors in the two frames reveals a discrepancy between the estimated and physical positions of the robot, whose causes are not isolated in this study. The results demonstrate that obstacle avoidance and trajectory tracking based on the proposed reactive NMPC are achieved on a holonomic platform.",
+      "authors": [
+        "Yuriy Ushkvarok",
+        "Hsiu‐Ming Wu"
+      ],
+      "first_author_affiliation": "International Master Program in Mechanical and Automation Engineering, National Taipei University of Technology, Taipei 10608, Taiwan",
+      "corresponding_authors": [
+        {
+          "name": "Hsiu‐Ming Wu",
+          "affiliation": "Department of Intelligent Automation Engineering, National Taipei University of Technology, Taipei 10608, Taiwan"
+        }
+      ],
+      "venue": "Machines",
+      "venue_id": "S4210219839",
+      "venue_issn_l": "2075-1702",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.3390/machines14121454",
+      "cited_by_count": 0,
+      "concepts": [
+        "Control theory (sociology)",
+        "Trajectory",
+        "Model predictive control",
+        "Obstacle avoidance",
+        "Kinematics",
+        "Computer science",
+        "Holonomic",
+        "Extended Kalman filter",
+        "Inertial measurement unit",
+        "Robot",
+        "Controller (irrigation)",
+        "Mobile robot",
+        "Kalman filter",
+        "Waypoint",
+        "Tracking (education)",
+        "Odometry",
+        "Actuator",
+        "Frame (networking)",
+        "Nonlinear system",
+        "Tracking error",
+        "Robot kinematics",
+        "Collision avoidance"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "model predictive control"
+        ]
+      },
+      "llm": {
+        "priority": "Exclude",
+        "relevance_level": "Peripheral",
+        "read_action": "Ignore",
+        "relevance_to_user": "该论文研究Mecanum轮式机器人的非线性模型预测控制，与用户关注的有限元植入物/生物力学设计及工程仿真代理模型无直接关联。",
+        "why_not_core": "This paper addresses robot motion control and obstacle avoidance with no FEA, surrogate modeling, biomechanics, or implant design content.",
+        "validation_kind": "mechanical_testing",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "model_predictive_control",
+          "mobile_robotics",
+          "trajectory_tracking",
+          "no_engineering_simulation"
+        ],
+        "summary_zh": {
+          "motivation": "为全向麦克纳姆轮机器人实现实验验证的轨迹跟踪与避障控制。",
+          "method": "在运动学基础上加入辨识的一阶执行器模型，用软约束和松弛变量构建NMPC并经CasADi/IPOPT求解。",
+          "result": "31次硬件实验中全部完成跟踪与避障且无碰撞，跟踪误差约0.05–0.10米。",
+          "validation": "仿真加31次实物机器人实验验证。"
+        },
+        "summary_en": {
+          "motivation": "The study aims to demonstrate experimentally validated trajectory tracking and reactive obstacle avoidance for a holonomic Mecanum-wheeled robot.",
+          "method": "A nonlinear MPC is formulated by augmenting holonomic kinematics with an identified first-order actuator model and soft obstacle-clearance constraints with slack variables, solved via CasADi/IPOPT with EKF-based state feedback.",
+          "result": "Across simulation and 31 hardware runs in five scenarios, the robot completed tracking and avoidance without contact, with tracking errors of roughly 0.05–0.10 m.",
+          "validation": "The approach is validated through simulation and 31 physical robot experiments across five scenarios."
+        },
+        "key_terms": [
+          {
+            "en": "nonlinear model predictive control",
+            "zh": "非线性模型预测控制"
+          },
+          {
+            "en": "Mecanum-wheeled robot",
+            "zh": "麦克纳姆轮机器人"
+          },
+          {
+            "en": "obstacle avoidance",
+            "zh": "避障"
+          },
+          {
+            "en": "extended Kalman filter",
+            "zh": "扩展卡尔曼滤波"
+          },
+          {
+            "en": "trajectory tracking",
+            "zh": "轨迹跟踪"
+          },
+          {
+            "en": "soft constraints",
+            "zh": "软约束"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7247692689",
+      "doi": "10.3390/modelling7060277",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "Investigation of Flow Structure in High-Head Francis Turbines Using Neural Network Models",
+      "abstract": "The precessing vortex core (PVC) in the draft tube of a Francis turbine is a strongly unsteady, helical flow structure that governs the hydrodynamics of the machine and is a major source of pressure pulsations, vibrations, and fatigue. Its accurate three-dimensional reconstruction is therefore of considerable interest both for the design and for the operational diagnostics of hydraulic turbines; nevertheless, it remains a difficult task for purely numerical or purely data-driven approaches, owing to the broad range of spatiotemporal scales involved and to the limited availability of volume-resolved measurements. In this work, a physics-informed neural network (PINN) is trained to reconstruct the full three-dimensional, time-dependent flow in the conical draft tube of a model hydrodynamic test rig that reproduces the operation of a Francis turbine, using a comparatively modest set of unsteady RANS (uRANS) snapshots as training data. The Reynolds-averaged Navier–Stokes equations are embedded directly into the loss function in the form of residuals evaluated by automatic differentiation, and the space-time coordinates are enriched with harmonic (Fourier) features in order to mitigate spectral bias. Training is performed within the DeepXDE framework on a graphics processing unit (GPU), over mini-batches of fixed size drawn without replacement from a shuffled index list with periodic resampling of the collocation points, and is carried out in two stages, namely the Adam method followed by L-BFGS. Six planes were available for training, comprising one longitudinal plane and five transverse planes. Three spatial sampling configurations were considered: all six planes, four transverse planes, or five transverse planes. Reconstruction was assessed at planes not used for training in the configurations that did not include the longitudinal plane. The reconstruction is compared with the original uRANS solution, with laser Doppler anemometry (LDA) measurements of the axial and tangential velocity components at several cross-sections downstream of the runner, and with the spectrum of pressure pulsations, including the dominant frequency associated with the precession of the vortex rope. The PINN captures the main spatial features of the precessing vortex rope and reconstructs the flow between training planes. The effect of pressure data was assessed by comparing two configurations with the same five transverse training planes, one using both velocity and pressure data and the other using velocity data alone. When both velocity and pressure data were included, the maximum absolute normalised differences in the instantaneous axial-velocity and pressure fields remained below 15% of the corresponding CFD-field maxima. When training used velocity data alone, the differences locally reached 20 to 25%.",
+      "authors": [
+        "Dmitriy Viktorovich Platonov",
+        "Aleksei S. Lobasov",
+        "Andrey Viktorovich Minakov",
+        "Alexander V. Shebelev"
+      ],
+      "first_author_affiliation": "Institute of Engineering Physics and Radio Electronics, Siberian Federal University, 79 Svobodny Ave., Krasnoyarsk 660041, Russia",
+      "corresponding_authors": [
+        {
+          "name": "Dmitriy Viktorovich Platonov",
+          "affiliation": "Institute of Engineering Physics and Radio Electronics, Siberian Federal University, 79 Svobodny Ave., Krasnoyarsk 660041, Russia"
+        }
+      ],
+      "venue": "Modelling—International Open Access Journal of Modelling in Engineering Science",
+      "venue_id": "S4210205587",
+      "venue_issn_l": "2673-3951",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.3390/modelling7060277",
+      "cited_by_count": 0,
+      "concepts": [
+        "Francis turbine",
+        "Transverse plane",
+        "Flow (mathematics)",
+        "Conical surface",
+        "Artificial neural network",
+        "Computer science",
+        "Range (aeronautics)",
+        "Draft tube",
+        "Reynolds-averaged Navier–Stokes equations",
+        "Turbine",
+        "Resampling",
+        "Algorithm",
+        "Streamlines, streaklines, and pathlines",
+        "Hull",
+        "Engineering",
+        "Plane (geometry)",
+        "Set (abstract data type)",
+        "Interpolation (computer graphics)",
+        "Metric (unit)",
+        "Data set",
+        "Traverse",
+        "Vortex",
+        "Function (biology)",
+        "Drag"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "physics-informed neural network",
+          "PINN"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Skim only",
+        "relevance_to_user": "该文用PINN从稀疏uRANS快照重建三维非定常流场，方法可迁移到FEA代理建模与场重建，但应用域为水力机械而非生物力学。",
+        "why_not_core": "It targets turbulent hydraulic turbine flow reconstruction, with no FEA surrogate for solid mechanics, no implant/biomechanics context, and no uncertainty quantification.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "PINN",
+          "flow reconstruction",
+          "uRANS",
+          "surrogate modelling",
+          "sparse data"
+        ],
+        "summary_zh": {
+          "motivation": "尾水管涡绳三维重构对水轮机设计与诊断很重要，但数值与数据方法均受尺度与测量限制。",
+          "method": "将RANS残差嵌入损失函数，结合傅里叶特征与两阶段Adam-L-BFGS训练PINN，用少量uRANS切片重建非定常流场。",
+          "result": "PINN能捕捉涡绳主要空间结构并插值训练面间流场，加入压力数据后归一化误差低于15%，仅用速度时局部达20-25%。",
+          "validation": "与原始uRANS解、LDA速度测量及压力脉动频谱对比验证。"
+        },
+        "summary_en": {
+          "motivation": "Accurate three-dimensional reconstruction of the precessing vortex rope in Francis turbine draft tubes is important for design and diagnostics but is hindered by wide spatiotemporal scales and scarce volumetric measurements.",
+          "method": "A physics-informed neural network embeds Reynolds-averaged Navier-Stokes residuals via automatic differentiation, enriches space-time inputs with Fourier features, and is trained in two stages on a modest set of unsteady RANS snapshots.",
+          "result": "The network reproduces the principal vortex-rope structures and interpolates between training planes, with normalized errors below 15% when pressure data are included and locally reaching 20-25% with velocity data alone.",
+          "validation": "Reconstructions are compared against the original uRANS solution, laser Doppler anemometry velocity measurements, and pressure pulsation spectra."
+        },
+        "key_terms": [
+          {
+            "en": "physics-informed neural network",
+            "zh": "物理信息神经网络"
+          },
+          {
+            "en": "precessing vortex core",
+            "zh": "进动涡核"
+          },
+          {
+            "en": "unsteady RANS",
+            "zh": "非定常RANS"
+          },
+          {
+            "en": "flow field reconstruction",
+            "zh": "流场重构"
+          },
+          {
+            "en": "Fourier features",
+            "zh": "傅里叶特征"
+          },
+          {
+            "en": "laser Doppler anemometry",
+            "zh": "激光多普勒测速"
+          },
+          {
+            "en": "surrogate modelling",
+            "zh": "代理建模"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7247767005",
+      "doi": "10.3390/make8120426",
+      "pmid": "",
+      "arxiv_id": "",
+      "title": "Leveraging Tabular Prior-Data Fitted Network for Remaining Useful Life Estimation of Electronic Components",
+      "abstract": "Accurate prediction of the remaining useful life (RUL) of electronic components is essential for prognostics and health management, helping prevent costly machinery downtime and accidents. Several approaches have been proposed in recent years for this purpose, predominantly based on data-driven techniques. However, a key challenge for these techniques is data scarcity. To address this issue, this work applies Tabular Prior-Data Fitted Network (TabPFN), a pretrained transformer-based network that does not require task-specific training, to the RUL estimation of power semiconductor devices. Instead, the available data are used as context to generate predictions in a single forward pass. Additionally, TabPFN enables uncertainty quantification in predictions, supporting more informed decision-making. As a second, distinct contribution, this work investigates the effects of synthetic data generated using Gaussian copula and a Conditional Tabular Generative Adversarial Network (CTGAN) on the performance of TabPFN. The proposed approach is evaluated on two datasets, covering insulated gate bipolar transistors (IGBTs) and silicon carbide metal-oxide-semiconductor field-effect transistors (SiC MOSFETs), exhibiting reliable performance on both. TabPFN achieved the best performance on one dataset and was competitive on the other, where some recurrent architectures trained with real data achieved lower mean errors. Notably, on one dataset, TabPFN achieved lower mean errors than other methods trained with the same amount of data, and even with more than 50 times as much data. The findings suggest that the proposed approach is effective for RUL prediction tasks under data-scarce conditions, while indicating that the suitability of synthetic data augmentation is application- and model-dependent and should be carefully assessed for each use case.",
+      "authors": [
+        "Yarens J. Cruz",
+        "Fernando Castaño",
+        "Alberto Villalonga",
+        "J. Cantero",
+        "Javier Arenas",
+        "Willem Dirk van Driel",
+        "Rodolfo E. Haber"
+      ],
+      "first_author_affiliation": "Centro de Automática y Robótica, CSIC-Universidad Politécnica de Madrid, Ctra. Campo Real Km 0, 200, 28500 Arganda del Rey, Madrid, Spain",
+      "corresponding_authors": [
+        {
+          "name": "Yarens J. Cruz",
+          "affiliation": "Centro de Automática y Robótica, CSIC-Universidad Politécnica de Madrid, Ctra. Campo Real Km 0, 200, 28500 Arganda del Rey, Madrid, Spain"
+        }
+      ],
+      "venue": "Machine Learning and Knowledge Extraction",
+      "venue_id": "S4210213891",
+      "venue_issn_l": "2504-4990",
+      "venue_type": "journal",
+      "year": 2026,
+      "date": "2026-12-05",
+      "date_precision": "day",
+      "url": "https://doi.org/10.3390/make8120426",
+      "cited_by_count": 0,
+      "concepts": [
+        "Prognostics",
+        "Computer science",
+        "Key (lock)",
+        "Data mining",
+        "Reliability engineering",
+        "Machine learning",
+        "Downtime",
+        "Artificial intelligence",
+        "Context (archaeology)",
+        "Discriminator",
+        "Reliability (semiconductor)",
+        "Mixture model",
+        "Generative adversarial network",
+        "Gaussian",
+        "Training set",
+        "Data modeling",
+        "Prediction interval"
+      ],
+      "categories": [],
+      "raw_type": "article",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "uncertainty quantification"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该文将TabPFN用于电子元件剩余寿命预测并做不确定性量化，与FEA代理建模方向仅方法层面弱相关，不涉及仿真加速或植入物力学。",
+        "why_not_core": "It addresses RUL prognostics of electronic components with a tabular foundation model, with no FEA surrogate, no expensive simulation sampling, no constraint handling, and no implant/biomechanics application.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": true,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "TabPFN",
+          "remaining useful life",
+          "uncertainty quantification",
+          "synthetic data augmentation",
+          "tabular foundation model"
+        ],
+        "summary_zh": {
+          "motivation": "电子元件剩余寿命预测受限于数据稀缺。",
+          "method": "用预训练TabPFN以单次前向推理做RUL预测，并比较高斯copula与CTGAN合成数据的影响。",
+          "result": "TabPFN在两个器件数据集上表现有竞争力，部分场景优于用更多数据训练的模型。",
+          "validation": "在IGBT与SiC MOSFET两个数据集上做基准对比。"
+        },
+        "summary_en": {
+          "motivation": "Remaining useful life estimation for electronic components is hampered by scarce failure data.",
+          "method": "A pretrained tabular prior-data fitted network is applied to RUL prediction in a single forward pass, with Gaussian copula and CTGAN synthetic augmentation examined as a secondary factor.",
+          "result": "The approach was competitive on both device datasets and occasionally outperformed recurrent models trained on far more data.",
+          "validation": "Benchmarked against data-driven baselines on IGBT and SiC MOSFET datasets."
+        },
+        "key_terms": [
+          {
+            "en": "remaining useful life",
+            "zh": "剩余使用寿命"
+          },
+          {
+            "en": "TabPFN",
+            "zh": "表格先验拟合网络"
+          },
+          {
+            "en": "uncertainty quantification",
+            "zh": "不确定性量化"
+          },
+          {
+            "en": "synthetic data augmentation",
+            "zh": "合成数据增强"
+          },
+          {
+            "en": "CTGAN",
+            "zh": "条件表格生成对抗网络"
+          },
+          {
+            "en": "prognostics and health management",
+            "zh": "故障预测与健康管理"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-08T23:41:43Z"
     }
   ],
   "counts": {
-    "fetched_total": 46,
+    "fetched_total": 69,
     "by_source": {
-      "openalex": 36,
-      "arxiv": 10
+      "openalex": 44,
+      "arxiv": 25
     },
-    "after_dedup": 46,
-    "after_routing": 46,
+    "after_dedup": 69,
+    "after_routing": 69,
     "by_direction": {
-      "am_biomedical": 5,
+      "am_biomedical": 8,
       "ai_bioprinting": 3,
       "hip_implant": 2,
-      "fea_surrogate": 26,
-      "rl_world_model": 10
+      "fea_surrogate": 36,
+      "rl_world_model": 20
     },
     "routed_by_source": {
-      "openalex": 36,
-      "arxiv": 10
+      "openalex": 44,
+      "arxiv": 25
     },
-    "scored": 46,
+    "scored": 69,
     "priority_counts": {
-      "Exclude": 17,
-      "Medium": 12,
-      "Low": 17
+      "Exclude": 21,
+      "Medium": 19,
+      "Low": 29
     }
   }
 }
