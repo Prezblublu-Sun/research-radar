@@ -15133,33 +15133,944 @@
       "schema_version": "v2",
       "scorer_version": "v3",
       "first_seen_at": "2026-12-13T04:37:23Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17781v1",
+      "doi": "",
+      "arxiv_id": "2612.17781v1",
+      "title": "On Action-Component Subset Ratios in PPO for Factored Action Spaces",
+      "abstract": "Reinforcement learning policies over factored action spaces select joint decisions through multiple interdependent action components. In such spaces, Proximal Policy Optimization (PPO) may form its importance ratios over the full joint action or individual factors. Far from a benign implementation detail, this choice determines both which policy the surrogate actually optimizes and how importance-ratio variance scales with the number of action components. Joint-ratio PPO remains faithful to the deployed policy but can become unstable as the number of components grows. Single-component ratios are lower-dimensional but optimize a different target. We show that component-subset-ratio objectives are exact importance-sampling surrogates for mixtures of valid hybrid policies, each using the updated policy on one subset of action components and the behavior policy on the remaining components. This interpretation recovers single-component-ratio PPO and generalizes it to arbitrary partitions and mixture weights. Our analysis exposes a two-step improvement path from the behavior policy to the hybrid mixture and then to the deployed policy, revealing a distinct mixture-to-deployed transfer divergence. To study the practical relevance of this divergence, we use a simple transfer reweighting of subset contributions, termed Mixture-Transfer Weighting (MTW). On Lifelong Multi-Agent Path Finding with up to 50 action components, joint ratios perform best with few components, whereas single-component ratios achieve the best final performance on the larger instances. Observed improvements from the addition of MTW provide empirical evidence that accounting for mixture-to-deployed transfer can benefit subset-ratio objectives.",
+      "authors": [
+        "Mathis Le Bail",
+        "Clément Elliker",
+        "Alexi Canesse",
+        "Arthur Godet",
+        "Jesse Read",
+        "Sonia Vanier"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17781v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "reinforcement learning + surrogate"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Ignore",
+        "relevance_to_user": "该论文研究PPO在因子化动作空间中的重要性比率理论，属于纯强化学习方法论，与工程仿真、代理模型或植入物生物力学无直接关联。",
+        "why_not_core": "This paper contains no engineering simulation, no surrogate/FEA modeling, no physics simulator, and no design optimization; it is a pure RL objective-analysis study on multi-agent path finding.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "reinforcement learning",
+          "PPO",
+          "factored action spaces",
+          "importance sampling",
+          "multi-agent path finding"
+        ],
+        "summary_zh": {
+          "motivation": "因子化动作空间中PPO重要性比率的构造方式缺乏理论解释。",
+          "method": "将组件子集比率目标解释为混合策略的精确重要性采样代理，并提出MTW重加权。",
+          "result": "组件少时联合比率最优，组件多时单组件比率最终性能更好，MTW带来增益。",
+          "validation": "在最多50个动作组件的终身多智能体路径规划任务上做数值实验。"
+        },
+        "summary_en": {
+          "motivation": "The construction of importance ratios in PPO for factored action spaces is treated as an implementation detail despite strongly affecting optimization behavior.",
+          "method": "Component-subset-ratio objectives are reinterpreted as exact importance-sampling surrogates for mixtures of hybrid policies, and a Mixture-Transfer Weighting scheme is introduced.",
+          "result": "Joint ratios excel with few action components while single-component ratios yield superior final performance on larger instances, with MTW providing further gains.",
+          "validation": "Empirical evaluation on Lifelong Multi-Agent Path Finding benchmarks with up to 50 action components."
+        },
+        "key_terms": [
+          {
+            "en": "Proximal Policy Optimization",
+            "zh": "近端策略优化"
+          },
+          {
+            "en": "factored action space",
+            "zh": "因子化动作空间"
+          },
+          {
+            "en": "importance ratio",
+            "zh": "重要性比率"
+          },
+          {
+            "en": "hybrid policy mixture",
+            "zh": "混合策略"
+          },
+          {
+            "en": "Mixture-Transfer Weighting",
+            "zh": "混合迁移加权"
+          },
+          {
+            "en": "Multi-Agent Path Finding",
+            "zh": "多智能体路径规划"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17766v1",
+      "doi": "",
+      "arxiv_id": "2612.17766v1",
+      "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+      "abstract": "Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an inference-time study of pretrained policies, we propose PACE-GRPO (Persistent Action perturbations for Concentrated Exploration), a GRPO-based framework that structures exploration along three dimensions. Output-space perturbation injects noise into the final action output while keeping denoising deterministic. Temporally coherent perturbation applies one action offset to all the actions of a chunk and carries it over to the following chunks. Windowed exploration confines perturbations to a short interval within each episode. We evaluate PACE-GRPO with both a world action model and a vision-language-action model. It outperforms state-of-the-art methods across three simulation benchmarks (RoboCasa, LIBERO-Plus, and DexSuite) and on a real robot, with evaluations spanning grippers and dexterous hands. Ablations show contributions from each exploration component. Compared with prior RL methods, PACE-GRPO achieves larger gains over imitation learning baselines.",
+      "authors": [
+        "Zeeshan Khan",
+        "Javier Alejandro Lopetegui Gonzalez",
+        "Paul Pacaud",
+        "Shizhe Chen",
+        "Cordelia Schmid"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17766v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "reinforcement learning + simulation"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该文研究扩散机器人策略的在线RL探索，与工程仿真、FEA代理模型或植入物生物力学无直接关联，仅作为RL方法学背景。",
+        "why_not_core": "This paper targets robot policy exploration in manipulation benchmarks and does not involve engineering simulation, FEA surrogate modeling, physics-based design optimization, or any biomechanics/implant context.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "reinforcement learning",
+          "diffusion policy",
+          "robot manipulation",
+          "exploration strategy",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "扩散机器人策略在线微调时探索空间高维且难以发现有效行为变化。",
+          "method": "提出PACE-GRPO框架，从输出扰动、时序一致扰动和窗口化探索三个维度结构化探索。",
+          "result": "在三个仿真基准和真实机器人上超越现有方法，且相对模仿学习增益更大。",
+          "validation": "在RoboCasa、LIBERO-Plus、DexSuite仿真基准及真实机器人上验证。"
+        },
+        "summary_en": {
+          "motivation": "Online post-training of diffusion-based robot policies is hampered by the difficulty of exploring a high-dimensional space spanning denoising steps, action chunks, and episodes.",
+          "method": "The authors propose PACE-GRPO, a GRPO-based framework that structures exploration via output-space perturbation, temporally coherent action offsets, and windowed exploration intervals.",
+          "result": "The method outperforms state-of-the-art baselines on three simulation benchmarks and a real robot, yielding larger gains over imitation learning than prior RL approaches.",
+          "validation": "Evaluated on RoboCasa, LIBERO-Plus, and DexSuite simulation benchmarks plus real-robot experiments with grippers and dexterous hands."
+        },
+        "key_terms": [
+          {
+            "en": "reinforcement learning",
+            "zh": "强化学习"
+          },
+          {
+            "en": "diffusion policy",
+            "zh": "扩散策略"
+          },
+          {
+            "en": "GRPO",
+            "zh": "组相对策略优化"
+          },
+          {
+            "en": "exploration strategy",
+            "zh": "探索策略"
+          },
+          {
+            "en": "world action model",
+            "zh": "世界动作模型"
+          },
+          {
+            "en": "vision-language-action model",
+            "zh": "视觉-语言-动作模型"
+          },
+          {
+            "en": "robot manipulation",
+            "zh": "机器人操作"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17758v1",
+      "doi": "",
+      "arxiv_id": "2612.17758v1",
+      "title": "Second-Order Rigid-Body Dynamics Derivatives: A Recursive Method for the Vector-Tensor Product",
+      "abstract": "Trajectory optimization and other methods that optimize under dynamics constraints often require second derivatives of the rigid-body dynamics. For inverse dynamics, the full second-order derivatives form a rank-three tensor with $O(Nd^2)$ nonzero entries for a system with $N$ bodies and a kinematic tree of depth $d$. However, optimization typically only needs the product of this tensor with a fixed vector of multipliers. This paper presents a recursive algorithm that computes this vector-tensor product for inverse dynamics in $O(Nd)$, without ever forming the tensor itself, and extends it to forward dynamics via the chain rule. The algorithm is derived using a global factorization of the equations of motion. For the 50-DoF Talos robot, it is ${\\approx}16\\times$ faster than the full second-order tensor method for inverse dynamics and ${\\approx}60\\times$ faster for forward dynamics.",
+      "authors": [
+        "Shubham Singh",
+        "John N. Nganga",
+        "Patrick M. Wensing"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17758v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO",
+        "eess.SY"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "trajectory optimization"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文给出刚体动力学二阶导数的递归算法，属于轨迹优化底层方法，与用户的FEA代理模型/世界模型方向仅有间接方法学联系。",
+        "why_not_core": "It provides a recursive dynamics-derivative algorithm for trajectory optimization but contains no surrogate modeling, no FEA/FEM data, no world model, and no biomechanics or implant context.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "rigid-body dynamics",
+          "trajectory optimization",
+          "second-order derivatives",
+          "recursive algorithm",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "轨迹优化需要动力学二阶导数，但完整张量计算代价过高。",
+          "method": "基于运动方程全局分解，递归计算向量-张量积并扩展到正动力学。",
+          "result": "在50自由度Talos机器人上逆动力学加速约16倍、正动力学约60倍。",
+          "validation": "在Talos机器人模型上进行数值基准测试。"
+        },
+        "summary_en": {
+          "motivation": "Trajectory optimization under dynamics constraints requires second derivatives of rigid-body dynamics, yet forming the full rank-three tensor is prohibitively expensive.",
+          "method": "A recursive algorithm computes the vector-tensor product of inverse-dynamics second derivatives in linear time via a global factorization of the equations of motion, extended to forward dynamics through the chain rule.",
+          "result": "On the 50-DoF Talos robot the method achieves roughly 16x speedup for inverse dynamics and 60x for forward dynamics relative to the full tensor approach.",
+          "validation": "Numerical benchmarking on the Talos robot model."
+        },
+        "key_terms": [
+          {
+            "en": "rigid-body dynamics",
+            "zh": "刚体动力学"
+          },
+          {
+            "en": "trajectory optimization",
+            "zh": "轨迹优化"
+          },
+          {
+            "en": "vector-tensor product",
+            "zh": "向量-张量积"
+          },
+          {
+            "en": "recursive algorithm",
+            "zh": "递归算法"
+          },
+          {
+            "en": "inverse dynamics",
+            "zh": "逆动力学"
+          },
+          {
+            "en": "forward dynamics",
+            "zh": "正动力学"
+          },
+          {
+            "en": "kinematic tree",
+            "zh": "运动学树"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17733v1",
+      "doi": "",
+      "arxiv_id": "2612.17733v1",
+      "title": "BodyFutures: Predictive Interoception for Preserving Future Action Capacity Under Self-Induced Degradation",
+      "abstract": "Robots do not remain the same as they act. Sustained effort heats motors, depletes energy, accumulates damage, and can gradually reduce the physical action delivered by the same command. Yet most learned dynamics models focus on how actions change the external world while implicitly treating the robot's own action interface as fixed. We ask instead whether a robot can predict how its actions will change what its body is capable of doing next. We call this predictive interoception: action-conditioned prediction of future internal body state and embodied capability. To study it, we introduce Future Action Capacity (FAC), a normalized scalar proxy for remaining capability, and BodyFutures-Bench, which augments four simulated control morphologies with usage-dependent body dynamics and capability loss. We fit an Interoceptive World Model (IWM), freeze it, and combine its predicted future-capacity cost with current-body and reserve terms in a predictive-preservation objective for subsequent policy learning. In a standardized FeverAnt comparison with 5 training seeds and 50 evaluation episodes per seed, PPO trained with predictive preservation achieves 11.5% higher task reward and 9.8% higher final FAC, increases integrated FAC by 5.1%, and reduces effort-plus-contact cost by 20.5% relative to task-only PPO. FAC also tracks independently computed delivered-torque authority across 68,921 body states ($ρ=0.847$). Finally, using 69 measured permanent-magnet synchronous motor sessions spanning 184.8 hours, an identified thermal law achieves a median rollout $R^2=0.931$ across eight held-out sessions, while IWM-style forecasts increasingly outperform temporal baselines at longer horizons. These results suggest that a useful robot model should predict what an action will do to the world and what that action will leave the body capable of doing next.",
+      "authors": [
+        "Rahath Malladi",
+        "Rajesh K. Gupta",
+        "Tauhidur Rahman"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17733v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "world model"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文研究机器人本体退化的预测性内感受世界模型，与工程仿真/FEA代理模型无直接关联，仅提供世界模型方法论背景。",
+        "why_not_core": "It targets robot self-degradation and motor thermal dynamics in simulated control morphologies, with no FEA/surrogate modeling, no implant biomechanics, and no engineering design optimization context.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "world model",
+          "model-based RL",
+          "robot degradation",
+          "predictive control",
+          "no engineering simulation"
+        ],
+        "summary_zh": {
+          "motivation": "机器人执行任务时自身状态会退化，但现有动力学模型默认动作接口固定不变。",
+          "method": "提出未来行动能力(FAC)指标与内感受世界模型，将预测能力损耗纳入策略学习目标。",
+          "result": "在FeverAnt基准上任务奖励提升11.5%，FAC提升9.8%，且FAC与实测扭矩能力相关性达0.847。",
+          "validation": "基于四种仿真形态的标准化对比及69组电机热学实测数据验证。"
+        },
+        "summary_en": {
+          "motivation": "Learned dynamics models typically assume a fixed action interface, ignoring how sustained actuation degrades a robot's own future capability.",
+          "method": "The authors define a Future Action Capacity proxy and fit a frozen Interoceptive World Model whose predicted capacity cost is combined with body-state and reserve terms in a predictive-preservation policy objective.",
+          "result": "PPO with predictive preservation improves task reward by 11.5% and final capacity by 9.8% while reducing effort-plus-contact cost by 20.5% over task-only PPO.",
+          "validation": "Evaluated on a simulated multi-morphology benchmark with multiple seeds plus 69 measured motor thermal sessions for rollout prediction accuracy."
+        },
+        "key_terms": [
+          {
+            "en": "world model",
+            "zh": "世界模型"
+          },
+          {
+            "en": "model-based reinforcement learning",
+            "zh": "基于模型的强化学习"
+          },
+          {
+            "en": "predictive interoception",
+            "zh": "预测性内感受"
+          },
+          {
+            "en": "future action capacity",
+            "zh": "未来行动能力"
+          },
+          {
+            "en": "self-degradation",
+            "zh": "自身退化"
+          },
+          {
+            "en": "thermal dynamics",
+            "zh": "热动力学"
+          },
+          {
+            "en": "policy learning",
+            "zh": "策略学习"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17692v1",
+      "doi": "",
+      "arxiv_id": "2612.17692v1",
+      "title": "Fast-MOSAIC: Parallel Skill-Centric Manipulation Planning via Non-Sequential Search",
+      "abstract": "Composing diverse skills enables robots to solve long-horizon manipulation tasks. Yet planning such compositions is computationally expensive, as it requires searching a vast space of parameterized skill sequences while evaluating candidate skills with a high-fidelity world model, such as a physics simulator. This leads to prohibitively long planning times, which limits the use of skill planners in online deployment. We introduce Fast-MOSAIC, a parallel skill-centric planner that distributes these evaluations asynchronously across many workers. The key insight is that in non-sequential planning, as in MOSAIC and its variant Lazy-MOSAIC, different parts of a plan can be evaluated without waiting for one another. In sequential planning, each skill starts from a state that earlier skills produce, so a plan of L skills needs L evaluations in sequence, however many workers are available. In non-sequential planning, generators can produce behaviors from sampled states and connectors link them, so the number of evaluations in sequence need not grow with L, and added workers can shorten planning time even on long horizons. Exploiting this structure, Fast-MOSAIC decouples plan construction from skill evaluation to sample skills, evaluate them, and validate candidate plans in parallel. On simulated cluttered manipulation tasks, Fast-MOSAIC achieves significant speedups over baselines while solving more tasks, often reducing planning time from dozens or hundreds of seconds to a few seconds. On a physical robot, this enables online full-horizon planning and replanning during execution in response to perception updates. Visit https://skill-mosaic.github.io/.",
+      "authors": [
+        "Itamar Mishani",
+        "Mukund Krishnakumar",
+        "Oren Salzman",
+        "Maxim Likhachev"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17692v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "rl_world_model"
+      ],
+      "direction": "rl_world_model",
+      "direction_name": "RL & World Models",
+      "routing_matches": {
+        "rl_world_model": [
+          "world model",
+          "world model + physics"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该论文研究机器人操作技能规划与物理仿真器并行评估，与用户的有限元植入物/生物力学设计方向无直接关联，仅提供并行仿真评估的间接思路。",
+        "why_not_core": "This paper addresses robotic manipulation skill planning with a physics simulator as a world model, but contains no FEA/FEM surrogate modeling, no implant or biomechanics context, and no design optimization.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "robotics",
+          "skill-planning",
+          "physics-simulator",
+          "parallel-evaluation",
+          "no-engineering-simulation"
+        ],
+        "summary_zh": {
+          "motivation": "长时程操作任务的技能组合规划因高保真世界模型评估而耗时过长，难以在线部署。",
+          "method": "提出Fast-MOSAIC，将非顺序规划中的技能采样、评估与候选计划验证解耦并异步并行分发到多工作节点。",
+          "result": "在仿真杂乱操作任务中显著加速并解出更多任务，规划时间从数十至数百秒降至数秒，并在实体机器人上实现在线重规划。",
+          "validation": "在仿真杂乱操作任务与实体机器人平台上验证。"
+        },
+        "summary_en": {
+          "motivation": "Composing parameterized skills for long-horizon manipulation is computationally costly because candidate skills must be evaluated against a high-fidelity world model such as a physics simulator.",
+          "method": "Fast-MOSAIC exploits the non-sequential structure of skill planning to decouple plan construction from skill evaluation, distributing generator and connector evaluations asynchronously across many workers.",
+          "result": "The planner substantially reduces planning time, often from tens or hundreds of seconds to a few seconds, while solving more simulated cluttered manipulation tasks than baselines.",
+          "validation": "Evaluated on simulated cluttered manipulation benchmarks and demonstrated on a physical robot for online full-horizon planning and replanning."
+        },
+        "key_terms": [
+          {
+            "en": "skill-centric planning",
+            "zh": "技能中心规划"
+          },
+          {
+            "en": "world model",
+            "zh": "世界模型"
+          },
+          {
+            "en": "physics simulator",
+            "zh": "物理仿真器"
+          },
+          {
+            "en": "non-sequential planning",
+            "zh": "非顺序规划"
+          },
+          {
+            "en": "parallel evaluation",
+            "zh": "并行评估"
+          },
+          {
+            "en": "long-horizon manipulation",
+            "zh": "长时程操作"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17612v1",
+      "doi": "",
+      "arxiv_id": "2612.17612v1",
+      "title": "Population Gradient Equilibrium under Distribution Drift",
+      "abstract": "Gradient equilibrium means that the average loss gradient along an online sequence converges to zero, yielding interpretable guarantees on bias and calibration. However, balance over past observations need not translate into accurate predictions at the next time step. Distribution drift can leave a predictor systematically biased or miscalibrated when it is deployed. We study two routes to deployment-time population gradient equilibrium. One route draws an iterate from a trajectory of constant-step online gradient descent (GD), a procedure we call GD checkpoint sampling. The other, rolling batch optimization, fits a model on a recent window of observations. We evaluate both methods on the next observation, which may depend on the training history. For checkpoint sampling, an exact finite-time identity separates the expected deployment gradient into an endpoint term, measuring net movement of the online iterates, and a mismatch term, comparing the fields driving the updates with the deployment time field. We propose weak and strong population restorative conditions that control the endpoint contribution and give sufficient conditions for strong restorativity under logistic, quantile, and squared losses. The rolling batch identity separates the empirical residual, an estimation term, and field mismatch. We bound the estimation term under temporal dependence and derive exact mismatch formulas for both deployment rules under all three losses. For canonical generalized linear models, averaging checkpoint means preserves the residual moments without checkpoint randomization and does not increase loss when the loss is convex in the predicted mean. Experiments on conformal prediction and group debiasing characterize the memory--adaptation tradeoff, show that gradient balance and prediction risk can favor different choices, and illustrate loss reduction through mean averaging.",
+      "authors": [
+        "Jiawei Ge",
+        "Ryan J. Tibshirani"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17612v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "math.ST"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "conformal prediction"
+        ]
+      },
+      "llm": {
+        "priority": "Low",
+        "relevance_level": "Peripheral",
+        "read_action": "Background only",
+        "relevance_to_user": "该文研究在线学习中的梯度平衡与分布漂移，与FEA代理模型或植入物力学无直接关系，仅提供优化理论背景。",
+        "why_not_core": "This paper contains no surrogate modeling, no FEA, no PDE benchmarks, no uncertainty quantification for simulation, and no implant or biomechanics context.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "online learning",
+          "distribution drift",
+          "gradient equilibrium",
+          "optimization theory"
+        ],
+        "summary_zh": {
+          "motivation": "分布漂移下在线预测器易出现系统性偏差与失准。",
+          "method": "分析GD检查点采样与滚动批优化两种部署规则的梯度平衡恒等式。",
+          "result": "给出强/弱恢复性条件与失配公式，实验揭示记忆-适应权衡。",
+          "validation": "在保形预测与群体去偏任务上做数值实验。"
+        },
+        "summary_en": {
+          "motivation": "Online predictors trained on past data can become biased or miscalibrated once the deployment distribution drifts.",
+          "method": "The authors derive finite-time identities for gradient-descent checkpoint sampling and rolling batch optimization, separating endpoint, estimation, and field-mismatch terms.",
+          "result": "Restorative conditions and exact mismatch formulas are established, and experiments expose a memory-adaptation tradeoff where gradient balance and prediction risk diverge.",
+          "validation": "Numerical experiments on conformal prediction and group debiasing tasks."
+        },
+        "key_terms": [
+          {
+            "en": "distribution drift",
+            "zh": "分布漂移"
+          },
+          {
+            "en": "gradient equilibrium",
+            "zh": "梯度平衡"
+          },
+          {
+            "en": "online gradient descent",
+            "zh": "在线梯度下降"
+          },
+          {
+            "en": "rolling batch optimization",
+            "zh": "滚动批优化"
+          },
+          {
+            "en": "conformal prediction",
+            "zh": "保形预测"
+          },
+          {
+            "en": "calibration",
+            "zh": "校准"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17575v1",
+      "doi": "",
+      "arxiv_id": "2612.17575v1",
+      "title": "Bayesian phase-property maps for molten salt design: Application to LiF-NaF-KF",
+      "abstract": "Materials design requires balancing target properties with phase stability under operating conditions. For molten-salt electrolytes, this means combining high ionic conductivity and low viscosity with a low liquidus temperature. We construct phase-property maps across the full LiF-NaF-KF composition range using moment tensor potentials trained on density functional theory data, Bayesian free-energy reconstruction, and Gaussian process models of density, viscosity, and ionic conductivity. The reconstruction resolves asymmetric solid solutions and equilibria involving up to four phases. The maps quantify statistical uncertainty and support composition selection under liquidus-temperature constraints. For the liquidus limits considered, the highest predicted conductivity within the liquid region occurs on the LiF-NaF cotectic, a valley in the liquidus surface. With a liquidus-temperature limit of 823 K, the selected mixture is predicted to have approximately 33% higher conductivity and only 0.6% higher viscosity than the calculated ternary eutectic composition, both evaluated at 823 K. Without fitting to experiment, liquidus boundaries agree with measurements and density is reproduced within a few percent on average. Conductivity agrees well for measured ternary mixtures except eutectic FLiNaK, where deviations are larger. These maps connect phase stability and competing properties to guide the selection of compositions and operating temperatures.",
+      "authors": [
+        "Danil Bortok",
+        "Irina Yarysheva",
+        "Timofei Miryashkin",
+        "Mikhail Polovinkin",
+        "Nikita Rybin",
+        "Alexander Shapeev"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17575v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cond-mat.mtrl-sci"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "Gaussian process"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Skim only",
+        "relevance_to_user": "该文用高斯过程与贝叶斯自由能重建构建相-性能图并量化不确定性，方法可迁移到植入物/生物力学代理建模与约束设计，但应用领域为熔盐电解质。",
+        "why_not_core": "No FEA or solid-mechanics surrogate, no implant/biomechanics context, and no contact or stress-shielding analysis; it targets thermodynamic phase equilibria of molten salts.",
+        "validation_kind": "simulation_case",
+        "flags": {
+          "has_experimental_validation": true,
+          "has_uncertainty_quantification": true,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "gaussian_process",
+          "uncertainty_quantification",
+          "constrained_design",
+          "moment_tensor_potential",
+          "bayesian_inference"
+        ],
+        "summary_zh": {
+          "motivation": "熔盐电解质需同时兼顾高电导、低粘度与低液相线温度，设计空间受相稳定性约束。",
+          "method": "用DFT训练的矩张量势、贝叶斯自由能重建和高斯过程代理模型构建全成分相-性能图。",
+          "result": "在823K液相线约束下选出电导比三元共晶高约33%而粘度仅高0.6%的组分，液相线边界与实验吻合。",
+          "validation": "与实验液相线、密度和电导数据对比验证。"
+        },
+        "summary_en": {
+          "motivation": "Molten-salt electrolyte design must reconcile high ionic conductivity and low viscosity with a low liquidus temperature under phase-stability constraints.",
+          "method": "Moment tensor potentials trained on DFT data are combined with Bayesian free-energy reconstruction and Gaussian process surrogates for density, viscosity, and conductivity to build phase-property maps over the full composition space.",
+          "result": "Under an 823 K liquidus constraint, the selected composition offers roughly 33% higher conductivity and only 0.6% higher viscosity than the ternary eutectic, with liquidus boundaries matching measurements without experimental fitting.",
+          "validation": "Predictions are benchmarked against measured liquidus boundaries, densities, and conductivities for several compositions."
+        },
+        "key_terms": [
+          {
+            "en": "Gaussian process surrogate",
+            "zh": "高斯过程代理模型"
+          },
+          {
+            "en": "uncertainty quantification",
+            "zh": "不确定性量化"
+          },
+          {
+            "en": "phase diagram reconstruction",
+            "zh": "相图重建"
+          },
+          {
+            "en": "moment tensor potential",
+            "zh": "矩张量势"
+          },
+          {
+            "en": "constrained composition design",
+            "zh": "约束组分设计"
+          },
+          {
+            "en": "liquidus temperature",
+            "zh": "液相线温度"
+          },
+          {
+            "en": "Bayesian free-energy",
+            "zh": "贝叶斯自由能"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17513v1",
+      "doi": "",
+      "arxiv_id": "2612.17513v1",
+      "title": "Physics-Based Machine Learning: Lecture Notes",
+      "abstract": "These notes accompany a graduate engineering course on physics-based machine learning. They develop physics-informed neural networks (PINNs) and neural operators from a single classical idea, the method of weighted residuals. Starting from a model boundary value problem, the notes present the subregion, collocation, Galerkin and least-squares methods as different choices of test space, and compare the linear systems they produce, the regularity they demand and the norms in which they are optimal. Replacing the fixed basis with a neural network makes the approximation nonlinear in its parameters, so the linear solve gives way to optimization. A PINN then appears as discrete least squares with a neural trial space, and several of its known difficulties, among them the sensitivity to loss weights and the gap between a small residual and a small error, are traced to properties of the classical least-squares method. The final part moves from learning one solution to learning the solution operator, covering DeepONet, the Fourier neural operator and physics-informed neural operators, and relates each to a classical basis expansion. A worked example, check questions with answers, and a list of open-source codes and benchmark datasets complete the text.",
+      "authors": [
+        "Romulo M. Silva",
+        "Alvaro L. G. A. Coutinho"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17513v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "cs.LG"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "PINN",
+          "neural operator",
+          "DeepONet",
+          "Fourier neural operator"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Skim only",
+        "relevance_to_user": "该讲义系统梳理PINN与神经算子(DeepONet/FNO)的理论基础，可作为FEA代理建模与物理约束学习的背景参考。",
+        "why_not_core": "It is a pedagogical lecture note with no FEA surrogate benchmark, no implant/biomechanics application, and no uncertainty quantification or constrained optimization demonstration.",
+        "validation_kind": "none",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "PINN",
+          "neural operator",
+          "weighted residuals",
+          "lecture notes",
+          "DeepONet",
+          "FNO"
+        ],
+        "summary_zh": {
+          "motivation": "为研究生课程提供物理驱动机器学习的统一理论框架。",
+          "method": "以加权残差法为线索，将PINN解释为神经试探空间的离散最小二乘，并推导DeepONet与FNO的经典基展开对应。",
+          "result": "揭示PINN对损失权重的敏感性及小残差与大误差之间的差距源于经典最小二乘性质。",
+          "validation": "仅含教学算例与思考题，无实验或基准验证。"
+        },
+        "summary_en": {
+          "motivation": "The notes aim to give graduate students a unified theoretical account of physics-based machine learning.",
+          "method": "PINNs and neural operators are derived from the method of weighted residuals, with test-space choices (collocation, Galerkin, least squares) mapped onto neural trial spaces and operator-learning architectures.",
+          "result": "The treatment explains known PINN pathologies such as loss-weight sensitivity and the residual-error gap as consequences of classical least-squares properties.",
+          "validation": "Validation is limited to a worked pedagogical example and check questions, with no numerical benchmarks or experiments."
+        },
+        "key_terms": [
+          {
+            "en": "physics-informed neural network",
+            "zh": "物理信息神经网络"
+          },
+          {
+            "en": "neural operator",
+            "zh": "神经算子"
+          },
+          {
+            "en": "method of weighted residuals",
+            "zh": "加权残差法"
+          },
+          {
+            "en": "DeepONet",
+            "zh": "深度算子网络"
+          },
+          {
+            "en": "Fourier neural operator",
+            "zh": "傅里叶神经算子"
+          },
+          {
+            "en": "least-squares collocation",
+            "zh": "最小二乘配点法"
+          },
+          {
+            "en": "loss weighting",
+            "zh": "损失权重"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
+    },
+    {
+      "source": "arxiv",
+      "id": "http://arxiv.org/abs/2612.17511v1",
+      "doi": "",
+      "arxiv_id": "2612.17511v1",
+      "title": "A physics-informed neural network solver for isentropic Navier-Stokes flows",
+      "abstract": "The isentropic Navier-Stokes equations provide a velocity-pressure formulation to study coupled flow and acoustic phenomena. The fidelity of physics-informed neural networks (PINNs) in reproducing vortex shedding and associated pressure fluctuations within this formulation remains insufficiently characterized. This study develops a PINN solver that retains the nonlinear pressure-density coupling in the normalized governing residuals. For flow past a circular cylinder in a truncated domain, the solver combines perfectly matched layer (PML) damping with sequential training over consecutive time windows. Steady and unsteady manufactured solutions are used for verification, and stabilized finite element method (FEM) solutions serve as references for flow over a backward-facing step and past a circular cylinder. In the steady manufactured cases, the selected training configuration reduces relative $L^2$ errors from the order of $10^{-4}$ to the order of $10^{-6}$. In the unsteady cases, accuracy depends on the training configuration and time horizon. In the backward-facing step, the PINN reproduces the changes in primary recirculation between the incompressible and isentropic configurations. Initialized from a developed FEM flow field, the PINN sustains vortex shedding in the cylinder case without fitting the subsequent reference trajectory. The dominant pressure peaks fall within the same frequency bins as the FEM peaks, while the transverse wake velocity develops a phase shift and the pressure spectra show discrepancies in peak amplitudes and weaker components. These results support the feasibility of the solver for the investigated flows and show that the recovered fidelity depends on the observable.",
+      "authors": [
+        "Tomás Gandara",
+        "Ramon Codina",
+        "Joan Baiges"
+      ],
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "url": "http://arxiv.org/abs/2612.17511v1",
+      "cited_by_count": 0,
+      "concepts": [],
+      "categories": [
+        "physics.flu-dyn",
+        "cs.CE",
+        "math.NA",
+        "physics.comp-ph"
+      ],
+      "raw_type": "preprint",
+      "directions": [
+        "fea_surrogate"
+      ],
+      "direction": "fea_surrogate",
+      "direction_name": "FEA & Surrogate Modelling",
+      "routing_matches": {
+        "fea_surrogate": [
+          "physics-informed neural network",
+          "PINN"
+        ]
+      },
+      "llm": {
+        "priority": "Medium",
+        "relevance_level": "Transferable",
+        "read_action": "Skim only",
+        "relevance_to_user": "该文提出等熵Navier-Stokes方程的PINN求解器，属于物理约束神经求解器方法，可迁移至FEA代理建模，但未涉及生物力学或植入物设计。",
+        "why_not_core": "It targets compressible isentropic flow acoustics with PINN, not surrogate modeling of solid-mechanics FEA, and contains no implant mechanics, contact, or biomedical validation.",
+        "validation_kind": "numerical_benchmark",
+        "flags": {
+          "has_experimental_validation": false,
+          "has_uncertainty_quantification": false,
+          "is_patient_specific": false,
+          "is_review": false
+        },
+        "tags": [
+          "PINN",
+          "Navier-Stokes",
+          "surrogate modeling",
+          "FEM reference",
+          "flow acoustics"
+        ],
+        "summary_zh": {
+          "motivation": "评估PINN在等熵Navier-Stokes方程中复现涡脱落与压力脉动的能力。",
+          "method": "构建保留压力-密度非线性耦合的PINN求解器，结合PML阻尼与分时间窗顺序训练。",
+          "result": "稳态误差降至10^-6量级，圆柱绕流可维持涡脱落，但压力谱峰值幅值仍有偏差。",
+          "validation": "采用制造解与稳定化有限元参考解进行数值验证。"
+        },
+        "summary_en": {
+          "motivation": "The fidelity of physics-informed neural networks in capturing vortex shedding and pressure fluctuations under the isentropic Navier-Stokes formulation remains poorly characterized.",
+          "method": "A PINN solver retaining nonlinear pressure-density coupling is trained sequentially over time windows with perfectly matched layer damping for flow past a cylinder.",
+          "result": "Steady cases reach relative L2 errors near 1e-6, and the cylinder case sustains vortex shedding with pressure peaks in matching frequency bins but discrepancies in amplitude and weaker spectral components.",
+          "validation": "Verification uses steady and unsteady manufactured solutions plus stabilized finite element reference solutions for a backward-facing step and cylinder flow."
+        },
+        "key_terms": [
+          {
+            "en": "physics-informed neural network",
+            "zh": "物理信息神经网络"
+          },
+          {
+            "en": "isentropic Navier-Stokes",
+            "zh": "等熵Navier-Stokes方程"
+          },
+          {
+            "en": "perfectly matched layer",
+            "zh": "完美匹配层"
+          },
+          {
+            "en": "vortex shedding",
+            "zh": "涡脱落"
+          },
+          {
+            "en": "manufactured solution",
+            "zh": "制造解"
+          },
+          {
+            "en": "surrogate modeling",
+            "zh": "代理建模"
+          },
+          {
+            "en": "finite element method",
+            "zh": "有限元方法"
+          }
+        ]
+      },
+      "schema_version": "v2",
+      "scorer_version": "v3",
+      "first_seen_at": "2026-12-14T03:53:15Z"
     }
   ],
   "counts": {
-    "fetched_total": 130,
+    "fetched_total": 139,
     "by_source": {
-      "arxiv": 38,
+      "arxiv": 47,
       "openalex": 88,
       "pubmed": 4
     },
-    "after_dedup": 130,
-    "after_routing": 130,
+    "after_dedup": 139,
+    "after_routing": 139,
     "by_direction": {
-      "rl_world_model": 35,
-      "fea_surrogate": 58,
+      "rl_world_model": 40,
+      "fea_surrogate": 62,
       "ai_bioprinting": 18,
       "hip_implant": 7,
       "am_biomedical": 12
     },
     "routed_by_source": {
-      "arxiv": 38,
+      "arxiv": 47,
       "openalex": 88,
       "pubmed": 4
     },
-    "scored": 130,
+    "scored": 139,
     "priority_counts": {
-      "Low": 55,
-      "Medium": 25,
+      "Low": 61,
+      "Medium": 28,
       "Exclude": 50
     }
   }
